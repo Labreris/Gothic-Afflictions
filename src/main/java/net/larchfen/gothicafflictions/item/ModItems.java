@@ -2,12 +2,14 @@ package net.larchfen.gothicafflictions.item;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.ModBlocks;
+import net.larchfen.gothicafflictions.entity.ModEntities;
 import net.larchfen.gothicafflictions.item.custom.ChiselItem;
 import net.larchfen.gothicafflictions.item.custom.HammerItem;
 import net.larchfen.gothicafflictions.item.custom.ScepterItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -59,6 +61,10 @@ public class ModItems {
 
         public static final DeferredItem<Item> GARLIC_SEEDS = ITEMS.register("garlic_seeds",
                 () -> new ItemNameBlockItem(ModBlocks.GARLIC_CROP.get(), new Item.Properties()));
+
+        public static final DeferredItem<Item> WEREWOLF_SPAWN_EGG = ITEMS.register("werewolf_spawn_egg",
+                () -> new DeferredSpawnEggItem(ModEntities.WEREWOLF, 0x493b2a, 0xccbda5,
+                        new Item.Properties()));
 
         public static final DeferredItem<Item> GARLIC = ITEMS.register("garlic",
                 () -> new Item(new Item.Properties().food(ModFoodProperties.GARLIC)));

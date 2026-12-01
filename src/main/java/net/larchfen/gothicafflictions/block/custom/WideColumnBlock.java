@@ -5,14 +5,18 @@ import net.larchfen.gothicafflictions.block.custom.properties.LargeDiscType;
 import net.larchfen.gothicafflictions.block.custom.properties.ModBlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.Nullable;
 
 import static java.lang.Math.abs;
@@ -488,6 +492,18 @@ public class WideColumnBlock extends ModFlammableRotatedPillarBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(TYPE, AXIS);
+    }
+
+    @Override
+    public @Nullable BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
+
+        if(context.getItemInHand().getItem() instanceof AxeItem) {
+            if(state.is(ModBlocks.ANCIENT_OAK_LOG)) {
+                return Blocks.STRIPPED_OAK_LOG.defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+            }
+        }
+
+        return super.getToolModifiedState(state, context, itemAbility, simulate);
     }
 }
 

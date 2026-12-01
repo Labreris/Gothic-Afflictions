@@ -59,6 +59,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SANGUINITE_SWORD);
                         output.accept(ModItems.SANGUINITE_SCEPTER);
 
+                        output.accept(ModItems.WEREWOLF_SPAWN_EGG);
+
                     }).build());
 
     public static final Supplier<CreativeModeTab> GOTHIC_AFFLICTIONS_BLOCKS_TAB = CREATIVE_MODE_TAB.register("gothic_afflictions_blocks_tab",

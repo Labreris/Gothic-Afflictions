@@ -114,10 +114,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
         // FOR ORES WITH A SIMPLE 1 ITEM DROP
-        add(ModBlocks.HEMATITE_ORE.get(),
-                block -> createOreDrop(ModBlocks.HEMATITE_ORE.get(), ModItems.HEMATITE.get()));
-        add(ModBlocks.DEEPSLATE_HEMATITE_ORE.get(),
-                block -> createOreDrop(ModBlocks.DEEPSLATE_HEMATITE_ORE.get(), ModItems.HEMATITE.get()));
         add(ModBlocks.SILVER_ORE.get(),
                 block -> createOreDrop(ModBlocks.SILVER_ORE.get(), ModItems.RAW_SILVER.get()));
         add(ModBlocks.DEEPSLATE_SILVER_ORE.get(),
@@ -130,6 +126,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 block -> createOreDrop(ModBlocks.TALCUM_ORE.get(), ModItems.TALCUM.get()));
         add(ModBlocks.CALCITE_TALCUM_ORE.get(),
                 block -> createOreDrop(ModBlocks.CALCITE_TALCUM_ORE.get(), ModItems.TALCUM.get()));
+        add(ModBlocks.HEMATITE_ORE.get(),
+                block -> createMultipleOreDrops(ModBlocks.HEMATITE_ORE.get(), ModItems.HEMATITE.get(), 1, 3));
+        add(ModBlocks.DEEPSLATE_HEMATITE_ORE.get(),
+                block -> createMultipleOreDrops(ModBlocks.DEEPSLATE_HEMATITE_ORE.get(), ModItems.HEMATITE.get(), 1, 3));
 
         // FOR GARLIC CROPS
         LootItemCondition.Builder lootItemConditionBuilder = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.GARLIC_CROP.get())

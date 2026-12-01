@@ -1,37 +1,26 @@
 {
   "type": "minecraft:jigsaw",
+  "biomes": "#gothicafflictions:has_structure/ancient_oak_tree",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
 
   "start_pool": "gothicafflictions:ancient_oak_tree/start_pool",
-
-  "size": 2,
-
-  "max_distance_from_center": 80,
-
-  "biomes": "#gothicafflictions:has_structure/ancient_oak_tree",
-
-  "step": "surface_structures",
-
+  "size": 5,
+  "max_distance_from_center": 24,
   "start_height": {
-    "absolute": 0
+    "absolute": -4
   },
-
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
 
-  "terrain_adaptation": "beard_thin",
-
-  "use_expansion_hack": false,
-
-  "spawn_overrides": {
-    "creature": {
-      "bounding_box": "piece",
-      "spawns": [
-        {
-          "type": "minecraft:rabbit",
-          "weight": 1,
-          "minCount": 1,
-          "maxCount": 4
-        }
-      ]
-    }
-  }
+  "valid_biome_radius_check": 1,
+  "terrain_height_radius_check": 1,
+  "allowed_terrain_height_range": 4,
+  "cannot_spawn_in_liquid": true,
+  "y_allowance": {
+    "min_y_allowed": 65
+  },
+  "burying_type": "LOWEST_SIDE",
+  "use_bounding_box_hack": false,
+  "use_expansion_hack": false
 }

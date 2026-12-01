@@ -87,6 +87,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         saplingItem(ModBlocks.DUSKWOOD_SAPLING_RED);
         saplingItem(ModBlocks.DUSKWOOD_SAPLING_BLACK);
 
+        // SPAWN EGGS
+        withExistingParent(ModItems.WEREWOLF_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+
         // TOOLS
         handheldItem(ModItems.SILVER_SWORD);
         handheldItem(ModItems.SILVER_PICKAXE);

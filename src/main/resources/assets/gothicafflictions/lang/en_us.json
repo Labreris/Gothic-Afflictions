@@ -28,6 +28,7 @@
   "item.gothicafflictions.sanguinite_sword": "Sanguinite Sword",
   "item.gothicafflictions.sanguinite_scepter": "Sanguinite Scepter",
   "item.gothicafflictions.ritual_dagger": "Ritual Dagger",
+  "item.gothicafflictions.werewolf_spawn_egg": "Werewolf Spawn Egg",
 
   "block.gothicafflictions.chiseled_polished_hematite": "Chiseled Polished Hematite",
   "block.gothicafflictions.garlic_crop": "Garlic Crop",
@@ -101,5 +102,6 @@
   "tooltip.gothic_afflictions.silver_armor.tooltip": "§9Chance to rebuke Undead§r",
   "tooltip.gothic_afflictions.ritual_dagger.tooltip": "§9Used to carve runes into things or beings§r",
 
-  "sounds.gothicafflictions.silver_armor_rebuke": "Silver armor rebukes"
+  "sounds.gothicafflictions.silver_armor_rebuke": "Silver armor rebukes",
+  "entity.mccourse.werewolf": "Werewolf"
 }

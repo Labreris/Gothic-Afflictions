@@ -33,6 +33,7 @@ import java.util.List;
 
 public class ModConfiguredFeatures {
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_CINNABAR_ORE_KEY = registerKey("cinnabar_ore");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_HEMATITE_ORE_KEY = registerKey("hematite_ore");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_SILVER_ORE_KEY = registerKey("silver_ore");
     public static final ResourceKey<ConfiguredFeature<?, ?>> END_SILVER_ORE_KEY = registerKey("end_silver_ore");
@@ -69,11 +70,11 @@ public class ModConfiguredFeatures {
         );
 
         // All the ores get configured (Note: Talcum is split into two)
-        register(context, OVERWORLD_HEMATITE_ORE_KEY, Feature.ORE, new OreConfiguration(overworldHematiteOres, 6));
+        register(context, OVERWORLD_HEMATITE_ORE_KEY, Feature.ORE, new OreConfiguration(overworldHematiteOres, 3));
 
         register(context, OVERWORLD_TALCUM_ORE_KEY, Feature.ORE, new OreConfiguration(overworldTalcumOres, 6));
         register(context, OVERWORLD_CALCITE_TALCUM_ORE_KEY, Feature.ORE, new OreConfiguration(calciteReplaceables,
-                ModBlocks.CALCITE_TALCUM_ORE.get().defaultBlockState(), 4));
+                ModBlocks.CALCITE_TALCUM_ORE.get().defaultBlockState(), 3));
 
         register(context, OVERWORLD_SILVER_ORE_KEY, Feature.ORE, new OreConfiguration(overworldSilverOres, 7));
         register(context, END_SILVER_ORE_KEY, Feature.ORE, new OreConfiguration(end_stoneReplaceables,

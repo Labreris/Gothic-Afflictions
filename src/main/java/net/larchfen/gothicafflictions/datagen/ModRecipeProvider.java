@@ -284,7 +284,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('S', ModBlocks.SILVER_BRICKS.get())
                 .unlockedBy("has_silver_block", has(ModBlocks.SILVER_BLOCK)).save(recipeOutput, "gothicafflictions:silver_block_from_bricks");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.POLISHED_HEMATITE.get(), 4)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.POLISHED_HEMATITE.get(), 1)
                 .pattern("HH")
                 .pattern("HH")
                 .define('H', ModItems.HEMATITE.get())
@@ -367,6 +367,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         stonecutTagToOutputListPlusSlabs(POLISHED_HEMATITE_STONECUTTING_OUTPUT, "stonecuttable_hematite", ModTags.Items.STONECUTTABLE_HEMATITE, recipeOutput);
 
         // SMELTING RECIPES GO HERE
+
         List<ItemLike> HEMATITE_SMELTABLES = List.of(ModBlocks.HEMATITE_ORE, ModBlocks.DEEPSLATE_HEMATITE_ORE);
         oreSmelting(recipeOutput, HEMATITE_SMELTABLES, RecipeCategory.MISC, ModItems.HEMATITE.get(), 0.25f, 200, "hematite");
         oreBlasting(recipeOutput, HEMATITE_SMELTABLES, RecipeCategory.MISC, ModItems.HEMATITE.get(), 0.25f, 100, "hematite");

@@ -2,10 +2,13 @@ package net.larchfen.gothicafflictions;
 
 import net.larchfen.gothicafflictions.block.ModBlocks;
 import net.larchfen.gothicafflictions.component.ModDataComponents;
+import net.larchfen.gothicafflictions.entity.ModEntities;
+import net.larchfen.gothicafflictions.entity.client.WerewolfRenderer;
 import net.larchfen.gothicafflictions.item.ModCreativeModeTabs;
 import net.larchfen.gothicafflictions.item.ModItems;
 import net.larchfen.gothicafflictions.sound.ModSounds;
 import net.larchfen.gothicafflictions.worldgen.tree.ModTrunkPlacers;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
@@ -54,6 +57,8 @@ public class GothicAfflictions {
 
         ModTrunkPlacers.TRUNK_PLACERS.register(modEventBus);
 
+        ModEntities.register(modEventBus);
+
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
@@ -87,7 +92,7 @@ public class GothicAfflictions {
     static class ClientModEvents {
         @SubscribeEvent
         static void onClientSetup(FMLClientSetupEvent event) {
-
+            EntityRenderers.register(ModEntities.WEREWOLF.get(), WerewolfRenderer::new);
         }
     }
 }

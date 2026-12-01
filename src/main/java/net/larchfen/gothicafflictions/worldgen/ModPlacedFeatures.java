@@ -20,6 +20,7 @@ import java.util.List;
 
 public class ModPlacedFeatures {
 
+    public static final ResourceKey<PlacedFeature> CINNABAR_ORE_PLACED_KEY = registerKey("cinnabar_ore_placed");
     public static final ResourceKey<PlacedFeature> HEMATITE_ORE_PLACED_KEY = registerKey("hematite_ore_placed");
     public static final ResourceKey<PlacedFeature> TALCUM_ORE_PLACED_KEY = registerKey("talcum_ore_placed");
     public static final ResourceKey<PlacedFeature> CALCITE_TALCUM_ORE_PLACED_KEY = registerKey("calcite_talcum_ore_placed");
@@ -30,8 +31,8 @@ public class ModPlacedFeatures {
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
         register(context, HEMATITE_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.OVERWORLD_HEMATITE_ORE_KEY),
-                ModOrePlacement.commonOrePlacement(18,
-                        HeightRangePlacement.triangle(VerticalAnchor.absolute(-64),
+                ModOrePlacement.commonOrePlacement(64,
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64),
                                 VerticalAnchor.absolute(320)))
         );
         register(context, TALCUM_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.OVERWORLD_TALCUM_ORE_KEY),
