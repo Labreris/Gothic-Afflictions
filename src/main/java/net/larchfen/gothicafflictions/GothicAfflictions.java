@@ -7,8 +7,12 @@ import net.larchfen.gothicafflictions.entity.client.WerewolfRenderer;
 import net.larchfen.gothicafflictions.item.ModCreativeModeTabs;
 import net.larchfen.gothicafflictions.item.ModItems;
 import net.larchfen.gothicafflictions.sound.ModSounds;
+import net.larchfen.gothicafflictions.worldgen.biome.ModBiomes;
+import net.larchfen.gothicafflictions.worldgen.biome.ModMaterialRules;
+import net.larchfen.gothicafflictions.worldgen.biome.region.OverworldRegion;
 import net.larchfen.gothicafflictions.worldgen.tree.ModTrunkPlacers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
@@ -26,10 +30,13 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import terrablender.api.Regions;
+import terrablender.api.SurfaceRuleManager;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(GothicAfflictions.MOD_ID)
 public class GothicAfflictions {
+
     // Define mod id in a common place for everything to reference
     public static final String MOD_ID = "gothicafflictions";
     // Directly reference a slf4j logger
@@ -67,6 +74,13 @@ public class GothicAfflictions {
 
     private void commonSetup(FMLCommonSetupEvent event) {
 
+        event.enqueueWork(() -> {
+
+            ModBiomes.registerBiomes();
+
+            // Register our surface rules
+            SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, MOD_ID, ModMaterialRules.makeRules());
+        });
     }
 
     // Add the example block item to the building blocks tab
@@ -76,7 +90,6 @@ public class GothicAfflictions {
         }
 
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(ModBlocks.CHISELED_POLISHED_HEMATITE);
             event.accept(ModBlocks.HEMATITE_ORE);
         }
     }

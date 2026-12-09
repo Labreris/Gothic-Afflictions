@@ -1,6 +1,7 @@
 package net.larchfen.gothicafflictions.worldgen;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
+import net.larchfen.gothicafflictions.worldgen.biome.ModBiomes;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -19,6 +20,15 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_END_SILVER_ORE = registerKey("add_end_silver_ore");
     public static final ResourceKey<BiomeModifier> ADD_TALCUM_ORE = registerKey("add_talcum_ore");
     public static final ResourceKey<BiomeModifier> ADD_CALCITE_TALCUM_ORE = registerKey("add_calcite_talcum_ore");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKWOOD_BLACK_TREES = registerKey("add_duskwood_black_trees");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKWOOD_RED_TREES = registerKey("add_duskwood_red_trees");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKWOOD_ORANGE_TREES = registerKey("add_duskwood_orange_trees");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKWOOD_BLACK_TREES_SPARSE = registerKey("add_duskwood_black_trees_sparse");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKWOOD_RED_TREES_SPARSE = registerKey("add_duskwood_red_trees_sparse");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKWOOD_ORANGE_TREES_SPARSE = registerKey("add_duskwood_orange_trees_sparse");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKLANDS_MOSS_PATCH = registerKey("add_dusklands_moss_patch");
+    public static final ResourceKey<BiomeModifier> ADD_DUSKLANDS_MOSS_IN_WATER = registerKey("add_dusklands_moss_in_water");
+
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         // CF -> PF -> BM
@@ -55,6 +65,44 @@ public class ModBiomeModifiers {
                 biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
                 HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.CALCITE_TALCUM_ORE_PLACED_KEY)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
+
+        context.register(ADD_DUSKWOOD_BLACK_TREES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKWOOD_BLACK_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+        context.register(ADD_DUSKWOOD_RED_TREES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKWOOD_RED_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+        context.register(ADD_DUSKWOOD_ORANGE_TREES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKWOOD_ORANGE_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+
+        context.register(ADD_DUSKWOOD_BLACK_TREES_SPARSE, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKWOOD_BLACK_SPARSE_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+        context.register(ADD_DUSKWOOD_RED_TREES_SPARSE, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKWOOD_RED_SPARSE_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+        context.register(ADD_DUSKWOOD_ORANGE_TREES_SPARSE, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKWOOD_ORANGE_SPARSE_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+
+        context.register(ADD_DUSKLANDS_MOSS_PATCH, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKLANDS_MOSS_PATCH_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+
+        /*
+        context.register(ADD_DUSKLANDS_MOSS_IN_WATER, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKLANDS_MOSS_IN_WATER_PLACED_KEY)),
+                GenerationStep.Decoration.VEGETAL_DECORATION));
+         */
 
     }
 

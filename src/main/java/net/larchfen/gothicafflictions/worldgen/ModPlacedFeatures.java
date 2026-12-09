@@ -20,12 +20,22 @@ import java.util.List;
 
 public class ModPlacedFeatures {
 
-    public static final ResourceKey<PlacedFeature> CINNABAR_ORE_PLACED_KEY = registerKey("cinnabar_ore_placed");
     public static final ResourceKey<PlacedFeature> HEMATITE_ORE_PLACED_KEY = registerKey("hematite_ore_placed");
     public static final ResourceKey<PlacedFeature> TALCUM_ORE_PLACED_KEY = registerKey("talcum_ore_placed");
     public static final ResourceKey<PlacedFeature> CALCITE_TALCUM_ORE_PLACED_KEY = registerKey("calcite_talcum_ore_placed");
     public static final ResourceKey<PlacedFeature> SILVER_ORE_PLACED_KEY = registerKey("silver_ore_placed");
     public static final ResourceKey<PlacedFeature> END_SILVER_ORE_PLACED_KEY = registerKey("end_silver_ore_placed");
+
+    public static final ResourceKey<PlacedFeature> DUSKWOOD_BLACK_PLACED_KEY = registerKey("duskwood_black_placed");
+    public static final ResourceKey<PlacedFeature> DUSKWOOD_RED_PLACED_KEY = registerKey("duskwood_red_placed");
+    public static final ResourceKey<PlacedFeature> DUSKWOOD_ORANGE_PLACED_KEY = registerKey("duskwood_orange_placed");
+
+    public static final ResourceKey<PlacedFeature> DUSKWOOD_BLACK_SPARSE_PLACED_KEY = registerKey("duskwood_black_sparse_placed");
+    public static final ResourceKey<PlacedFeature> DUSKWOOD_RED_SPARSE_PLACED_KEY = registerKey("duskwood_red_sparse_placed");
+    public static final ResourceKey<PlacedFeature> DUSKWOOD_ORANGE_SPARSE_PLACED_KEY = registerKey("duskwood_orange_sparse_placed");
+
+    public static final ResourceKey<PlacedFeature> DUSKLANDS_MOSS_PATCH_PLACED_KEY = registerKey("dusklands_moss_patch_placed");
+    public static final ResourceKey<PlacedFeature> DUSKLANDS_MOSS_IN_WATER_PLACED_KEY = registerKey("dusklands_moss_in_water_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -46,7 +56,7 @@ public class ModPlacedFeatures {
                                 VerticalAnchor.absolute(256)))
         );
         register(context, SILVER_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.OVERWORLD_SILVER_ORE_KEY),
-                ModOrePlacement.commonOrePlacement(16,
+                ModOrePlacement.commonOrePlacement(12,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-160),
                                 VerticalAnchor.aboveBottom(160)))
         );
@@ -55,6 +65,32 @@ public class ModPlacedFeatures {
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(-64),
                                 VerticalAnchor.absolute(120)))
         );
+
+        // TREES
+        register(context, DUSKWOOD_BLACK_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_BLACK_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.05f,20),
+                        ModBlocks.DUSKWOOD_SAPLING_BLACK.get()));
+        register(context, DUSKWOOD_RED_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_RED_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.05f,20),
+                        ModBlocks.DUSKWOOD_SAPLING_RED.get()));
+        register(context, DUSKWOOD_ORANGE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_ORANGE_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.05f,30),
+                        ModBlocks.DUSKWOOD_SAPLING_ORANGE.get()));
+
+        register(context, DUSKWOOD_BLACK_SPARSE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_BLACK_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.1f,5),
+                        ModBlocks.DUSKWOOD_SAPLING_BLACK.get()));
+        register(context, DUSKWOOD_RED_SPARSE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_RED_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.1f,5),
+                        ModBlocks.DUSKWOOD_SAPLING_RED.get()));
+        register(context, DUSKWOOD_ORANGE_SPARSE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_ORANGE_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.1f,10),
+                        ModBlocks.DUSKWOOD_SAPLING_ORANGE.get()));
+
+        register(context, DUSKLANDS_MOSS_PATCH_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKLANDS_MOSS_PATCH_KEY),
+                VegetationPlacements.worldSurfaceSquaredWithCount(1));
+        register(context, DUSKLANDS_MOSS_IN_WATER_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKLANDS_MOSS_IN_WATER_KEY),
+                VegetationPlacements.worldSurfaceSquaredWithCount(20));
     }
 
     private static ResourceKey<PlacedFeature> registerKey(String name) {

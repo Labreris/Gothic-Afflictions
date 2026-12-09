@@ -78,6 +78,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.RAW_SILVER_BLOCK.get())
                 .add(ModBlocks.SILVER_BLOCK.get());
 
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.BOG_MOSS_BLOCK.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(ModBlocks.CHISELED_POLISHED_HEMATITE.get())
@@ -181,5 +183,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS)
                 .add(ModBlocks.SILVER_BLOCK.get())
                 .add(ModBlocks.SILVER_BRICKS.get());
+        tag(BlockTags.DIRT);
+
+        tag(BlockTags.MINEABLE_WITH_HOE)
+                .add(ModBlocks.BOG_MOSS_BLOCK.get());
     }
 }

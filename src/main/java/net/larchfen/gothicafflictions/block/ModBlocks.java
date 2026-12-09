@@ -282,6 +282,12 @@ public class ModBlocks {
             }
             );
 
+    public static final DeferredBlock<Block> BOG_MOSS_BLOCK = registerBlock("bog_moss_block",
+            () -> new Block(BlockBehaviour.Properties
+                    .ofFullCopy(Blocks.MOSS_BLOCK)
+                    .sound(SoundType.MUD)
+            ));
+
     public static final DeferredBlock<Block> RAW_SILVER_BLOCK = registerBlock("raw_silver_block",
             () -> new Block(BlockBehaviour.Properties
                     .ofFullCopy(Blocks.RAW_GOLD_BLOCK)

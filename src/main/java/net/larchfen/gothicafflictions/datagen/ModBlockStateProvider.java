@@ -27,6 +27,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         // FOR BLOCKS THAT ARE SIMPLE CUBES, JUST COPY THIS FOR IT.
+        blockWithItem(ModBlocks.BOG_MOSS_BLOCK);
         blockWithItem(ModBlocks.CHISELED_POLISHED_HEMATITE);
         blockWithItem(ModBlocks.HEMATITE_ORE);
         blockWithItem(ModBlocks.DEEPSLATE_HEMATITE_ORE);
