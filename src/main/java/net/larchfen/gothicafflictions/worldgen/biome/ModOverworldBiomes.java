@@ -32,15 +32,16 @@ public class ModOverworldBiomes {
                         carverGetter
                 );
 
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_TAIGA);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_TALL_GRASS);
         BiomeDefaultFeatures.addDefaultCrystalFormations(biomeBuilder);
-
         BiomeDefaultFeatures.addDefaultMonsterRoom(biomeBuilder);
         BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
         BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_BERRY_RARE);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_BERRY_COMMON);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, AquaticPlacements.SEAGRASS_SWAMP);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, AquaticPlacements.SEAGRASS_COLD);
         // biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.DUSKLANDS_MOSS_IN_WATER_PLACED_KEY);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.GRASS_BONEMEAL);
+
 
         // Custom Placed Feature
         //biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.DRIFTWOOD_PLACED_KEY);
@@ -51,11 +52,11 @@ public class ModOverworldBiomes {
                 .downfall(1.0F)
                 .specialEffects(
                         (new BiomeSpecialEffects.Builder()
-                        .fogColor(0x675C5A)
+                        .fogColor(0x475051)
                         .waterColor(0x63544F)
                         .waterFogColor(0x63544F)
-                        .skyColor(0x675C5A)
-                        .grassColorOverride(0x996634)
+                        .skyColor(0x854B35)
+                        .grassColorOverride(0x996835)
                         .foliageColorOverride(0x996634))
                         .build()
                 )

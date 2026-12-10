@@ -117,26 +117,26 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.DUSKWOOD_LOG.get()),
                 new StraightTrunkPlacer(1,3,0),
                 BlockStateProvider.simple(ModBlocks.DUSKWOOD_LEAVES_ORANGE.get()),
-                new SpruceFoliagePlacer(ConstantInt.of(2),ConstantInt.of(4),ConstantInt.of(10)),
+                new SpruceFoliagePlacer(ConstantInt.of(0),ConstantInt.of(2),ConstantInt.of(2)),
                 new TwoLayersFeatureSize(1, 0, 2)).build());
 
         register(context, DUSKWOOD_RED_SPARSE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.DUSKWOOD_LOG.get()),
                 new StraightTrunkPlacer(1,3,0),
                 BlockStateProvider.simple(ModBlocks.DUSKWOOD_LEAVES_RED.get()),
-                new SpruceFoliagePlacer(ConstantInt.of(2),ConstantInt.of(4),ConstantInt.of(10)),
+                new SpruceFoliagePlacer(ConstantInt.of(0),ConstantInt.of(2),ConstantInt.of(2)),
                 new TwoLayersFeatureSize(1, 0, 2)).build());
 
         register(context, DUSKWOOD_BLACK_SPARSE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.DUSKWOOD_LOG.get()),
                 new StraightTrunkPlacer(1,3,0),
                 BlockStateProvider.simple(ModBlocks.DUSKWOOD_LEAVES_BLACK.get()),
-                new SpruceFoliagePlacer(ConstantInt.of(2),ConstantInt.of(4),ConstantInt.of(10)),
+                new SpruceFoliagePlacer(ConstantInt.of(0),ConstantInt.of(2),ConstantInt.of(2)),
                 new TwoLayersFeatureSize(1, 0, 2)).build());
 
         // CUSTOM FEATURES
         register(context, DUSKLANDS_MOSS_PATCH_KEY, Feature.DISK, new DiskConfiguration(
-                RuleBasedBlockStateProvider.simple(Blocks.MOSS_BLOCK), BlockPredicate.matchesBlocks(Blocks.STONE), UniformInt.of(2,6),4
+                RuleBasedBlockStateProvider.simple(Blocks.MOSS_BLOCK), BlockPredicate.matchesBlocks(ModBlocks.BOG_MOSS_BLOCK.get()), UniformInt.of(3,5),4
         ));
         register(context, DUSKLANDS_MOSS_IN_WATER_KEY, Feature.DISK, new DiskConfiguration(
                 RuleBasedBlockStateProvider.simple(Blocks.MOSS_BLOCK), BlockPredicate.matchesFluids(Fluids.WATER), UniformInt.of(6,6),4

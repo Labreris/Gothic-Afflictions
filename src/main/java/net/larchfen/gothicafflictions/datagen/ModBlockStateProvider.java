@@ -5,18 +5,27 @@ import net.larchfen.gothicafflictions.block.ModBlocks;
 import net.larchfen.gothicafflictions.block.custom.GarlicCropBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.models.BlockModelGenerators;
+import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.PropertyDispatch;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
+import net.minecraft.data.models.model.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.Function;
 
 public class ModBlockStateProvider extends BlockStateProvider {
@@ -26,7 +35,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        // FOR BLOCKS THAT ARE SIMPLE CUBES, JUST COPY THIS FOR IT.
+        // FOR BLOCKS THAT ARE SIMPLE CUBES
+        blockWithItem(ModBlocks.PEAT_DIRT);
         blockWithItem(ModBlocks.BOG_MOSS_BLOCK);
         blockWithItem(ModBlocks.CHISELED_POLISHED_HEMATITE);
         blockWithItem(ModBlocks.HEMATITE_ORE);
@@ -155,5 +165,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void blockWithItem(DeferredBlock<?> deferredBlock) {
         simpleBlockWithItem(deferredBlock.get(),cubeAll(deferredBlock.get()));
+    }
+
+    private void createGrassLikeBlock(Block grassLikeBlock, ResourceLocation modelLocation, Variant variant) {
+        List<Variant> list = Arrays.asList(createRotatedVariants(modelLocation));
+        this.blockStateOutput.accept(MultiVariantGenerator.multiVariant(grassLikeBlock).with(PropertyDispatch.property(BlockStateProperties.SNOWY).select(true, variant).select(false, list)));
+    }
+
+    private static Variant[] createRotatedVariants(ResourceLocation modelLocation) {
+        return new Variant[]{Variant.variant().with(VariantProperties.MODEL, modelLocation), Variant.variant().with(VariantProperties.MODEL, modelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90), Variant.variant().with(VariantProperties.MODEL, modelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180), Variant.variant().with(VariantProperties.MODEL, modelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270)};
+    }
+
+    private void createGrassBlocks() {
+        ResourceLocation resourcelocation = TextureMapping.getBlockTexture(Blocks.DIRT);
+        TextureMapping texturemapping = (new TextureMapping()).put(TextureSlot.BOTTOM, resourcelocation).copyForced(TextureSlot.BOTTOM, TextureSlot.PARTICLE).put(TextureSlot.TOP,
+                TextureMapping.getBlockTexture(Blocks.GRASS_BLOCK, "_top")).put(TextureSlot.SIDE, TextureMapping.getBlockTexture(Blocks.GRASS_BLOCK, "_snow"));
+        Variant variant = Variant.variant().with(VariantProperties.MODEL, ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(Blocks.GRASS_BLOCK, "_snow", texturemapping, this.modelOutput));
+        this.createGrassLikeBlock(Blocks.GRASS_BLOCK, ModelLocationUtils.getModelLocation(Blocks.GRASS_BLOCK), variant);
+        ResourceLocation resourcelocation1 = TexturedModel.CUBE_TOP_BOTTOM.get(Blocks.MYCELIUM).updateTextures((p_176198_) -> p_176198_.put(TextureSlot.BOTTOM, resourcelocation)).create(Blocks.MYCELIUM, this.modelOutput);
+        this.createGrassLikeBlock(Blocks.MYCELIUM, resourcelocation1, variant);
+        ResourceLocation resourcelocation2 = TexturedModel.CUBE_TOP_BOTTOM.get(Blocks.PODZOL).updateTextures((p_176154_) -> p_176154_.put(TextureSlot.BOTTOM, resourcelocation)).create(Blocks.PODZOL, this.modelOutput);
+        this.createGrassLikeBlock(Blocks.PODZOL, resourcelocation2, variant);
     }
 }

@@ -35,6 +35,16 @@ public class ModBlocks {
     // 1. ADD IT HERE 2. ADD TO CREATIVE MENU 3. ADD IT IN CORRECT DATAGEN CLASSES 4. ADD ASSETS 5. ADD TRANSLATION
     // 6. ADD RECIPES AND LOOTTABLE 7. ADD MINEABILITY
 
+    public static final DeferredBlock<GrassBlock> GRASSY_PEAT = registerBlock("grassy_peat",
+            () -> new GrassBlock(BlockBehaviour.Properties
+                    .ofFullCopy(Blocks.GRASS_BLOCK)
+            ));
+
+    public static final DeferredBlock<GrassBlock> PEAT_DIRT = registerBlock("peat_dirt",
+            () -> new GrassBlock(BlockBehaviour.Properties
+                    .ofFullCopy(Blocks.DIRT)
+            ));
+
     public static final DeferredBlock<Block> DUSKWOOD_SAPLING_ORANGE = registerBlock("duskwood_sapling_orange",
             () -> new MangrovePropaguleBlock(ModTreeGrowers.DUSKWOOD_ORANGE,BlockBehaviour.Properties
                     .ofFullCopy(Blocks.SPRUCE_SAPLING)) {
@@ -282,8 +292,8 @@ public class ModBlocks {
             }
             );
 
-    public static final DeferredBlock<Block> BOG_MOSS_BLOCK = registerBlock("bog_moss_block",
-            () -> new Block(BlockBehaviour.Properties
+    public static final DeferredBlock<MudBlock> BOG_MOSS_BLOCK = registerBlock("bog_moss_block",
+            () -> new MudBlock(BlockBehaviour.Properties
                     .ofFullCopy(Blocks.MOSS_BLOCK)
                     .sound(SoundType.MUD)
             ));

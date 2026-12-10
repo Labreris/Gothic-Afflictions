@@ -91,7 +91,7 @@ public class ModBiomeModifiers {
                 HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
                 HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKWOOD_ORANGE_SPARSE_PLACED_KEY)),
                 GenerationStep.Decoration.VEGETAL_DECORATION));
-
+/*
         context.register(ADD_DUSKLANDS_MOSS_PATCH, new BiomeModifiers.AddFeaturesBiomeModifier(
                 HolderSet.direct(biomes.getOrThrow(ModBiomes.DUSKLANDS)),
                 HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.DUSKLANDS_MOSS_PATCH_PLACED_KEY)),

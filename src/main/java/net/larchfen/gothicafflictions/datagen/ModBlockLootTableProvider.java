@@ -32,6 +32,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        dropSelf(ModBlocks.GRASSY_PEAT.get());
+        dropSelf(ModBlocks.PEAT_DIRT.get());
         dropSelf(ModBlocks.BOG_MOSS_BLOCK.get());
         dropSelf(ModBlocks.DUSKWOOD_LOG.get());
         dropSelf(ModBlocks.STRIPPED_DUSKWOOD_LOG.get());

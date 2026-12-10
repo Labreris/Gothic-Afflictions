@@ -23,18 +23,21 @@ public class OverworldRegion extends Region
     }
 
     @Override
-    public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper)
-    {
+    public void addBiomes(
+            Registry<Biome> registry,
+            Consumer<Pair<Climate.ParameterPoint,
+                    ResourceKey<Biome>>> mapper
+    ) {
         VanillaParameterOverlayBuilder builder = new VanillaParameterOverlayBuilder();
         // Overlap Vanilla's parameters with our own for our COLD_BLUE biome.
         // The parameters for this biome are chosen arbitrarily.
         new ParameterPointListBuilder()
                 .temperature(Temperature.span(Temperature.ICY, Temperature.FROZEN))
-                .humidity(Humidity.DRY)
-                .continentalness(Continentalness.INLAND)
+                .humidity(Humidity.span(Humidity.NEUTRAL, Humidity.WET))
+                .continentalness(Continentalness.span(Continentalness.MID_INLAND, Continentalness.FAR_INLAND))
                 .erosion(Erosion.EROSION_6)
                 .depth(Depth.SURFACE)
-                .weirdness(Weirdness.LOW_SLICE_VARIANT_ASCENDING)
+                .weirdness(Weirdness.VALLEY)
                 .offset(0f)
                 .build().forEach(parameterPoint -> builder.add(parameterPoint, ModBiomes.DUSKLANDS));
 

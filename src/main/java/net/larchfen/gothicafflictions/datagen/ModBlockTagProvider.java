@@ -183,7 +183,26 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS)
                 .add(ModBlocks.SILVER_BLOCK.get())
                 .add(ModBlocks.SILVER_BRICKS.get());
-        tag(BlockTags.DIRT);
+
+        tag(BlockTags.DIRT)
+                .add(ModBlocks.PEAT_DIRT.get());
+
+        tag(BlockTags.ANIMALS_SPAWNABLE_ON)
+                .add(ModBlocks.GRASSY_PEAT.get());
+
+        tag(BlockTags.MOSS_REPLACEABLE)
+                .add(ModBlocks.GRASSY_PEAT.get());
+
+        tag(BlockTags.VALID_SPAWN)
+                .add(ModBlocks.GRASSY_PEAT.get());
+
+
+
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.GRASSY_PEAT.get())
+                .add(ModBlocks.PEAT_DIRT.get());
+
+
 
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(ModBlocks.BOG_MOSS_BLOCK.get());

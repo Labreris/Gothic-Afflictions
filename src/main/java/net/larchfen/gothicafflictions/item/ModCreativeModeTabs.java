@@ -73,6 +73,8 @@ public class ModCreativeModeTabs {
 
                         //CREATIVE MODE TAB BLOCKS GO HERE
 
+                        output.accept(ModBlocks.GRASSY_PEAT);
+                        output.accept(ModBlocks.PEAT_DIRT);
                         output.accept(ModBlocks.BOG_MOSS_BLOCK);
                         output.accept(ModBlocks.DUSKWOOD_LOG);
                         output.accept(ModBlocks.STRIPPED_DUSKWOOD_LOG);

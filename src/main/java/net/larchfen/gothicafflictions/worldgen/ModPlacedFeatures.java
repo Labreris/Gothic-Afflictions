@@ -78,13 +78,13 @@ public class ModPlacedFeatures {
                         ModBlocks.DUSKWOOD_SAPLING_ORANGE.get()));
 
         register(context, DUSKWOOD_BLACK_SPARSE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_BLACK_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.1f,5),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.2f,5),
                         ModBlocks.DUSKWOOD_SAPLING_BLACK.get()));
         register(context, DUSKWOOD_RED_SPARSE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_RED_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.1f,5),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.2f,5),
                         ModBlocks.DUSKWOOD_SAPLING_RED.get()));
         register(context, DUSKWOOD_ORANGE_SPARSE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKWOOD_ORANGE_KEY),
-                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.1f,10),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(0,0.2f,10),
                         ModBlocks.DUSKWOOD_SAPLING_ORANGE.get()));
 
         register(context, DUSKLANDS_MOSS_PATCH_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKLANDS_MOSS_PATCH_KEY),
