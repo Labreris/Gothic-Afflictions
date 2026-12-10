@@ -185,7 +185,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.SILVER_BRICKS.get());
 
         tag(BlockTags.DIRT)
-                .add(ModBlocks.PEAT_DIRT.get());
+                .add(ModBlocks.PEAT_DIRT.get())
+                .add(ModBlocks.GRASSY_PEAT.get());
 
         tag(BlockTags.ANIMALS_SPAWNABLE_ON)
                 .add(ModBlocks.GRASSY_PEAT.get());
