@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "gothicafflictions:block/grassy_peat"
+      },
+      {
+        "model": "gothicafflictions:block/grassy_peat",
+        "y": 90
+      },
+      {
+        "model": "gothicafflictions:block/grassy_peat",
+        "y": 180
+      },
+      {
+        "model": "gothicafflictions:block/grassy_peat",
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "gothicafflictions:block/grassy_peat_snow"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "duskwood",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:duskwood_planks"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "gothicafflictions:duskwood_stairs"
+  }
+}

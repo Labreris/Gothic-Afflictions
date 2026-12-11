@@ -2,6 +2,7 @@ package net.larchfen.gothicafflictions.item;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.ModBlocks;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -135,5 +136,6 @@ public class ModCreativeModeTabs {
 
     public static void register(IEventBus eventBus) {
         CREATIVE_MODE_TAB.register(eventBus);
+        ModLogger.REGISTRY.debug("Attached creative tabs registry ({} entries)", CREATIVE_MODE_TAB.getEntries().size());
     }
 }

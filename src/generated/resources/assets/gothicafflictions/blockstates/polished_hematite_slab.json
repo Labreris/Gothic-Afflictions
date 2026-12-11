@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "gothicafflictions:block/polished_hematite_slab"
+    },
+    "type=double": {
+      "model": "gothicafflictions:block/polished_hematite"
+    },
+    "type=top": {
+      "model": "gothicafflictions:block/polished_hematite_slab_top"
+    }
+  }
+}

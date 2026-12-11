@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    "S": {
+      "item": "gothicafflictions:silver_ingot"
+    }
+  },
+  "pattern": [
+    "#",
+    "#",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gothicafflictions:sanguinite_sword"
+  }
+}

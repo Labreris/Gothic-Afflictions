@@ -9,49 +9,60 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/** Selects a square mining plane perpendicular to the targeted block face. */
 public class HammerItem extends DiggerItem {
+    private static final double TRACE_DISTANCE = 6.0D;
+
     public HammerItem(Tier tier, Properties properties) {
         super(tier, BlockTags.MINEABLE_WITH_PICKAXE, properties);
     }
 
-    public static List<BlockPos> getBlocksToBeDestroyed(int range, BlockPos initalBlockPos, ServerPlayer player) {
-        List<BlockPos> positions = new ArrayList<>();
-
-        BlockHitResult traceResult = player.level().clip(new ClipContext(player.getEyePosition(1f),
-                (player.getEyePosition(1f).add(player.getViewVector(1f).scale(6f))),
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-        if(traceResult.getType() == HitResult.Type.MISS) {
-            return positions;
+    /**
+     * Selects candidate positions, including the center, without modifying the world.
+     *
+     * @param range radius of the square in blocks
+     * @param origin center of the square
+     * @param player player whose view determines the plane
+     * @return candidate positions, or an empty list on a miss or negative range
+     */
+    public static List<BlockPos> getBlocksToBeDestroyed(int range, BlockPos origin, ServerPlayer player) {
+        if (range < 0) {
+            return List.of();
         }
+        BlockHitResult hit = traceTarget(player);
+        if (hit.getType() == HitResult.Type.MISS) {
+            return List.of();
+        }
+        return collectMiningPositions(range, origin, hit.getDirection().getAxis());
+    }
 
-        if(traceResult.getDirection() == Direction.DOWN || traceResult.getDirection() == Direction.UP) {
-            for(int x = -range; x <= range; x++) {
-                for(int y = -range; y <= range; y++) {
-                    positions.add(new BlockPos(initalBlockPos.getX() + x, initalBlockPos.getY(), initalBlockPos.getZ() + y));
-                }
+    /** The player's level is borrowed from Minecraft and must never be closed here. */
+    private static BlockHitResult traceTarget(ServerPlayer player) {
+        Vec3 start = player.getEyePosition(1.0F);
+        Vec3 end = start.add(player.getViewVector(1.0F).scale(TRACE_DISTANCE));
+        //noinspection resource
+        return player.level().clip(new ClipContext(start, end, ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, player));
+    }
+
+    /** Keeps the face-normal axis fixed while preserving the original traversal order. */
+    private static List<BlockPos> collectMiningPositions(int range, BlockPos origin, Direction.Axis axis) {
+        int diameter = range * 2 + 1;
+        List<BlockPos> positions = new ArrayList<>(diameter * diameter);
+        for (int first = -range; first <= range; first++) {
+            for (int second = -range; second <= range; second++) {
+                positions.add(switch (axis) {
+                    case X -> origin.offset(0, second, first);
+                    case Y -> origin.offset(first, 0, second);
+                    case Z -> origin.offset(first, second, 0);
+                });
             }
         }
-
-        if(traceResult.getDirection() == Direction.NORTH || traceResult.getDirection() == Direction.SOUTH) {
-            for(int x = -range; x <= range; x++) {
-                for(int y = -range; y <= range; y++) {
-                    positions.add(new BlockPos(initalBlockPos.getX() + x, initalBlockPos.getY() + y, initalBlockPos.getZ()));
-                }
-            }
-        }
-
-        if(traceResult.getDirection() == Direction.EAST || traceResult.getDirection() == Direction.WEST) {
-            for(int x = -range; x <= range; x++) {
-                for(int y = -range; y <= range; y++) {
-                    positions.add(new BlockPos(initalBlockPos.getX(), initalBlockPos.getY() + y, initalBlockPos.getZ() + x));
-                }
-            }
-        }
-
         return positions;
     }
 }

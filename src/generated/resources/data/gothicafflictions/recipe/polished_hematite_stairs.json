@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "polished_hematite",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:polished_hematite"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "gothicafflictions:polished_hematite_stairs"
+  }
+}

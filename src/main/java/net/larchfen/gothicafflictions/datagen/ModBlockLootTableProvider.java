@@ -3,6 +3,7 @@ package net.larchfen.gothicafflictions.datagen;
 import net.larchfen.gothicafflictions.block.ModBlocks;
 import net.larchfen.gothicafflictions.block.custom.GarlicCropBlock;
 import net.larchfen.gothicafflictions.item.ModItems;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -32,6 +33,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        ModLogger.DATAGEN.debug("Generating block loot tables");
         dropSelf(ModBlocks.GRASSY_PEAT.get());
         dropSelf(ModBlocks.PEAT_DIRT.get());
         dropSelf(ModBlocks.BOG_MOSS_BLOCK.get());

@@ -1,6 +1,7 @@
 package net.larchfen.gothicafflictions.worldgen;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.larchfen.gothicafflictions.worldgen.biome.ModBiomes;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -31,6 +32,7 @@ public class ModBiomeModifiers {
 
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
+        ModLogger.WORLDGEN.debug("Bootstrapping biome modifiers");
         // CF -> PF -> BM
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
         var biomes = context.lookup(Registries.BIOME);

@@ -6,7 +6,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.Nullable;
 
 public class FuelItem extends Item {
-    private int burnTime = 0;
+    private final int burnTime;
 
     public FuelItem(Properties properties, int burnTime) {
         super(properties);

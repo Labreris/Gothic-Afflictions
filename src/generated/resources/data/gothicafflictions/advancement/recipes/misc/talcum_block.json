@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_talcum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "gothicafflictions:talcum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "gothicafflictions:talcum_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_talcum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "gothicafflictions:talcum_block"
+    ]
+  }
+}

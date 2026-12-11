@@ -1,0 +1,10 @@
+{
+  "values": {
+    "gothicafflictions:garlic": {
+      "chance": 0.45
+    },
+    "gothicafflictions:garlic_seeds": {
+      "chance": 0.25
+    }
+  }
+}

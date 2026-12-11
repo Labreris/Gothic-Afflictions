@@ -1,7 +1,6 @@
 package net.larchfen.gothicafflictions.block.custom;
 
 import net.larchfen.gothicafflictions.block.custom.properties.ColumnType;
-import net.larchfen.gothicafflictions.block.custom.properties.LargeDiscType;
 import net.larchfen.gothicafflictions.block.custom.properties.ModBlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +14,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jetbrains.annotations.Nullable;
 
+/** Updates the decorative end-cap type from same-axis neighbors. */
 public class ColumnBlock extends RotatedPillarBlock {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
     public static final EnumProperty<ColumnType> TYPE = ModBlockStateProperties.COLUMN_TYPE;
@@ -28,6 +28,7 @@ public class ColumnBlock extends RotatedPillarBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        //noinspection resource
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Direction.Axis axis = context.getClickedFace().getAxis();
@@ -56,8 +57,6 @@ public class ColumnBlock extends RotatedPillarBlock {
     }
 
 
-    // pos: this block's position
-    //
     public BlockState getRelativeBottom(Level level, BlockPos pos, Direction.Axis axis) {
         return level.getBlockState(pos.relative(Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE)));
     }
@@ -65,12 +64,12 @@ public class ColumnBlock extends RotatedPillarBlock {
 
 
     public ColumnType getType(BlockState state, BlockState above, BlockState below) {
-        boolean shape_above_same = above.is(state.getBlock()) && state.getValue(AXIS) == above.getValue(AXIS);
-        boolean shape_below_same = below.is(state.getBlock()) && state.getValue(AXIS) == below.getValue(AXIS);
+        boolean aboveMatches = above.is(state.getBlock()) && state.getValue(AXIS) == above.getValue(AXIS);
+        boolean belowMatches = below.is(state.getBlock()) && state.getValue(AXIS) == below.getValue(AXIS);
 
-        if (shape_above_same && !shape_below_same) return ColumnType.BOTTOM;
-        else if (!shape_above_same && shape_below_same) return ColumnType.TOP;
-        else if (shape_above_same) return ColumnType.MIDDLE;
+        if (aboveMatches && !belowMatches) return ColumnType.BOTTOM;
+        else if (!aboveMatches && belowMatches) return ColumnType.TOP;
+        else if (aboveMatches) return ColumnType.MIDDLE;
         return ColumnType.NONE;
     }
 

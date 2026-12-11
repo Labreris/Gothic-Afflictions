@@ -1,6 +1,7 @@
 package net.larchfen.gothicafflictions.datagen;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -21,13 +22,30 @@ import java.util.concurrent.CompletableFuture;
 public class DataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
+        ModLogger.DATAGEN.info(
+                "Configuring data generation: server={}, client={}",
+                event.includeServer(),
+                event.includeClient()
+        );
+
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
+
+        // Uncomment to log a bunch of extra info
+        // ModLogger.DATAGEN.info(
+        //        "Data generation output directory: {}",
+        //        packOutput.getOutputFolder().toAbsolutePath()
+        // );
+
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
         generator.addProvider(event.includeServer(), new LootTableProvider(packOutput, Collections.emptySet(),
-                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
+                List.of(
+                        new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)
+                ),
+                lookupProvider
+        ));
 
         generator.addProvider(event.includeServer(), new ModRecipeProvider(packOutput, lookupProvider));
 
@@ -40,6 +58,8 @@ public class DataGenerators {
 
         generator.addProvider(event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));
         generator.addProvider(event.includeClient(), new ModBlockStateProvider(packOutput, existingFileHelper));
+        generator.addProvider(event.includeClient(), new ModCustomModelProvider(packOutput));
+        ModLogger.DATAGEN.debug("Data provider configuration complete");
 
     }
 }

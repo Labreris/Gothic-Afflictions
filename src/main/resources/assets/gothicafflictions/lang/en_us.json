@@ -106,5 +106,6 @@
   "tooltip.gothic_afflictions.ritual_dagger.tooltip": "§9Used to carve runes into things or beings§r",
 
   "sounds.gothicafflictions.silver_armor_rebuke": "Silver armor rebukes",
-  "entity.mccourse.werewolf": "Werewolf"
+  "entity.mccourse.werewolf": "Werewolf",
+  "entity.gothicafflictions.werewolf": "Werewolf"
 }
