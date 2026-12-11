@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "gothicafflictions:block/polished_hematite",
+    "side": "gothicafflictions:block/polished_hematite",
+    "top": "gothicafflictions:block/polished_hematite"
+  }
+}

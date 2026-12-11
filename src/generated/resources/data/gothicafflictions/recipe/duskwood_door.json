@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "duskwood",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:duskwood_planks"
+    }
+  },
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "gothicafflictions:duskwood_door"
+  }
+}

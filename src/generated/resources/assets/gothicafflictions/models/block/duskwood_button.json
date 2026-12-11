@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "gothicafflictions:block/duskwood_planks"
+  }
+}

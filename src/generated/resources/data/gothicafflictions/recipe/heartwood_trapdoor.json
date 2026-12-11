@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "heartwood",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:heartwood_planks"
+    }
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "gothicafflictions:heartwood_trapdoor"
+  }
+}

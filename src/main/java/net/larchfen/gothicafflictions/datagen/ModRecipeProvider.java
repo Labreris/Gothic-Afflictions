@@ -3,6 +3,7 @@ package net.larchfen.gothicafflictions.datagen;
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.ModBlocks;
 import net.larchfen.gothicafflictions.item.ModItems;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.larchfen.gothicafflictions.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,6 +46,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
+        ModLogger.DATAGEN.debug("Generating recipes");
 
         // ITEM RECIPES GO HERE
 

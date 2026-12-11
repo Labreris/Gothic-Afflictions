@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "gothicafflictions:block/duskwood_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "gothicafflictions:block/duskwood_wood"
+    },
+    "axis=z": {
+      "model": "gothicafflictions:block/duskwood_wood_horizontal",
+      "x": 90
+    }
+  }
+}

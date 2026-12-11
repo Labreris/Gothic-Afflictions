@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "duskwood",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:duskwood_planks"
+    }
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gothicafflictions:duskwood_pressure_plate"
+  }
+}

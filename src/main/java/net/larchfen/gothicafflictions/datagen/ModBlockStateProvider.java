@@ -3,6 +3,7 @@ package net.larchfen.gothicafflictions.datagen;
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.ModBlocks;
 import net.larchfen.gothicafflictions.block.custom.GarlicCropBlock;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.models.blockstates.Variant;
@@ -15,13 +16,13 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-import java.util.function.Function;
 
 public class ModBlockStateProvider extends BlockStateProvider {
     public ModBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
@@ -30,6 +31,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        ModLogger.DATAGEN.debug("Generating blockstates and block models");
         // FOR BLOCKS THAT ARE SIMPLE CUBES
         blockWithItem(ModBlocks.PEAT_DIRT);
         blockWithItem(ModBlocks.BOG_MOSS_BLOCK);
@@ -123,7 +125,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         doorBlockWithRenderType(ModBlocks.DUSKWOOD_DOOR.get(), modLoc("block/duskwood_door_bottom"), modLoc("block/duskwood_door_top"), "cutout");
         trapdoorBlockWithRenderType(ModBlocks.DUSKWOOD_TRAPDOOR.get(), modLoc("block/duskwood_trapdoor"), true, "cutout");
 
-        makeCrop(((CropBlock) ModBlocks.GARLIC_CROP.get()), "garlic_crop_stage", "garlic_crop_stage");
+        makeCrop((CropBlock) ModBlocks.GARLIC_CROP.get(), GarlicCropBlock.AGE, "garlic_crop_stage", "garlic_crop_stage");
 
         grassBlock(
                 ModBlocks.GRASSY_PEAT,
@@ -145,18 +147,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 models().singleTexture(BuiltInRegistries.BLOCK.getKey(blockRegistryObject.get()).getPath(), ResourceLocation.parse("minecraft:block/leaves"), "all", blockTexture(blockRegistryObject.get())).renderType("cutout"));
     }
 
-    public void makeCrop(CropBlock block, String modelName, String textureName) {
-        Function<BlockState, ConfiguredModel[]> function = state -> states(state, block, modelName, textureName);
-
-        getVariantBuilder(block).forAllStates(function);
-    }
-
-    private ConfiguredModel[] states(BlockState state, CropBlock block, String modelName, String textureName) {
-        ConfiguredModel[] models = new ConfiguredModel[1];
-        models[0] = new ConfiguredModel(models().crop(modelName + state.getValue(((GarlicCropBlock) block).getAgeProperty()),
-                ResourceLocation.fromNamespaceAndPath(GothicAfflictions.MOD_ID, "block/" + textureName + state.getValue(((GarlicCropBlock) block).getAgeProperty()))).renderType("cutout"));
-
-        return models;
+    /** Generates a cutout crop model for each age exposed by the supplied crop. */
+    public void makeCrop(CropBlock block, IntegerProperty ageProperty, String modelName, String textureName) {
+        getVariantBuilder(block).forAllStates(state -> {
+            int age = state.getValue(ageProperty);
+            return new ConfiguredModel[]{new ConfiguredModel(models().crop(modelName + age,
+                    modLoc("block/" + textureName + age)).renderType("cutout"))};
+        });
     }
 
     private void blockItem(DeferredBlock<?> deferredBlock) {

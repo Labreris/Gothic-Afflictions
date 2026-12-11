@@ -2,13 +2,12 @@ package net.larchfen.gothicafflictions.datagen;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.ModBlocks;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.larchfen.gothicafflictions.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -22,6 +21,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        ModLogger.DATAGEN.debug("Generating block tags");
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.HEARTWOOD_LOG.get())
                 .add(ModBlocks.HEARTWOOD_WOOD.get())
@@ -184,9 +184,12 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.SILVER_BLOCK.get())
                 .add(ModBlocks.SILVER_BRICKS.get());
 
-        tag(BlockTags.DIRT)
-                .add(ModBlocks.PEAT_DIRT.get())
-                .add(ModBlocks.GRASSY_PEAT.get());
+        tag(ModTags.Blocks.PEAT_PLANTS)
+                .add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS,
+                        Blocks.FERN, Blocks.LARGE_FERN,
+                        Blocks.PINK_PETALS, Blocks.SWEET_BERRY_BUSH)
+                .addTag(BlockTags.SMALL_FLOWERS)
+                .addTag(BlockTags.TALL_FLOWERS);
 
         tag(BlockTags.ANIMALS_SPAWNABLE_ON)
                 .add(ModBlocks.GRASSY_PEAT.get());

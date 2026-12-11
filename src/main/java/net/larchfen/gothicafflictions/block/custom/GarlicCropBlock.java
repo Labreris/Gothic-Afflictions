@@ -14,7 +14,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class GarlicCropBlock extends CropBlock {
     public static final int MAX_AGE = 3;
-    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 3);
+    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
     private static final VoxelShape[] SHAPE_BY_AGE
             = new VoxelShape[]{
                     Block.box(0.0F, 0.0F, 0.0F, 16.0F, 2.0F, 16.0F),

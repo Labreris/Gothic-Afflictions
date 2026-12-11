@@ -1,9 +1,9 @@
 package net.larchfen.gothicafflictions.datagen;
 
 import net.larchfen.gothicafflictions.item.ModItems;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
@@ -18,6 +18,7 @@ public class ModDataMapProvider extends DataMapProvider {
 
     @Override
     protected void gather(HolderLookup.Provider provider) {
+        ModLogger.DATAGEN.debug("Generating data maps");
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
                 .add(ModItems.BURNING_ALKAHEST.getId(), new FurnaceFuel(3200), false)
                 .add(ModItems.ALCHEMICAL_FLAME.getId(), new FurnaceFuel(1600), false);

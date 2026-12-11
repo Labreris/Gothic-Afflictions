@@ -1,0 +1,10 @@
+{
+  "values": {
+    "gothicafflictions:alchemical_flame": {
+      "burn_time": 1600
+    },
+    "gothicafflictions:burning_alkahest": {
+      "burn_time": 3200
+    }
+  }
+}

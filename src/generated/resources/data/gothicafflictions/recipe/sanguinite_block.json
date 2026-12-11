@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    },
+    {
+      "item": "gothicafflictions:sanguinite_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "gothicafflictions:sanguinite_block"
+  }
+}
