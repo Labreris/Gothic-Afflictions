@@ -18,11 +18,13 @@ public class ModDataComponents {
     // DATA COMPONENTS GO HERE
 
     // testing thing from tutorial
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> COORDINATES = register("coordinates",
-            builder -> builder.persistent(BlockPos.CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> COORDINATES =
+            register("coordinates", builder -> builder.persistent(BlockPos.CODEC));
 
-    private static <T>DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name,
-                                                                                          UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
+    private static <T>DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(
+            String name,
+            UnaryOperator<DataComponentType.Builder<T>> builderOperator
+    ) {
         return DATA_COMPONENT_TYPES.register(name, () -> builderOperator.apply(DataComponentType.builder()).build());
     }
 

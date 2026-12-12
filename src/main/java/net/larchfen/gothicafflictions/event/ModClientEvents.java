@@ -53,8 +53,7 @@ public final class ModClientEvents {
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        event.register((stack, tintIndex) -> tintIndex == 0 ? GrassColor.get(0.5D, 1.0D) : -1,
-                ModBlocks.GRASSY_PEAT.get());
+        event.register((stack, tintIndex) -> tintIndex == 0 ? GrassColor.get(0.5D, 1.0D) : -1, ModBlocks.GRASSY_PEAT.get());
         ModLogger.CLIENT.debug("Registered grassy peat item tint");
     }
 }

@@ -34,9 +34,13 @@ public class RestrictedGrassBlock extends GrassBlock {
      * @return an explicit allow or deny decision, never the vanilla fallback
      */
     @Override
-    public TriState canSustainPlant(BlockState state, BlockGetter level,
-                                   BlockPos soilPosition, Direction facing, BlockState plant) {
-        return facing == Direction.UP && plant.is(supportedPlants)
-                ? TriState.TRUE : TriState.FALSE;
+    public TriState canSustainPlant(
+            BlockState state,
+            BlockGetter level,
+            BlockPos soilPosition,
+            Direction facing,
+            BlockState plant
+    ) {
+        return facing == Direction.UP && plant.is(supportedPlants) ? TriState.TRUE : TriState.FALSE;
     }
 }

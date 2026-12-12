@@ -20,8 +20,7 @@ public final class ModServerEvents {
 
     @SubscribeEvent
     public static void onServerStarting(ServerStartingEvent event) {
-        ModLogger.SERVER.info("Server starting ({})",
-                event.getServer().isDedicatedServer() ? "dedicated" : "integrated");
+        ModLogger.SERVER.info("Server starting ({})", event.getServer().isDedicatedServer() ? "dedicated" : "integrated");
     }
 
     @SubscribeEvent
