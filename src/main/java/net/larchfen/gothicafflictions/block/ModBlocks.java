@@ -1,11 +1,7 @@
 package net.larchfen.gothicafflictions.block;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
-import net.larchfen.gothicafflictions.block.custom.ColumnBlock;
-import net.larchfen.gothicafflictions.block.custom.GarlicCropBlock;
-import net.larchfen.gothicafflictions.block.custom.ModFlammableRotatedPillarBlock;
-import net.larchfen.gothicafflictions.block.custom.RestrictedGrassBlock;
-import net.larchfen.gothicafflictions.block.custom.WideColumnBlock;
+import net.larchfen.gothicafflictions.block.custom.*;
 import net.larchfen.gothicafflictions.item.ModItems;
 import net.larchfen.gothicafflictions.util.ModLogger;
 import net.larchfen.gothicafflictions.util.ModTags;
@@ -297,11 +293,12 @@ public class ModBlocks {
             }
             );
 
-    public static final DeferredBlock<MudBlock> BOG_MOSS_BLOCK = registerBlock("bog_moss_block",
-            () -> new MudBlock(BlockBehaviour.Properties
-                    .ofFullCopy(Blocks.MOSS_BLOCK)
-                    .sound(SoundType.MUD)
-            ));
+    public static final DeferredBlock<BogMossBlock> BOG_MOSS_BLOCK =
+            registerBlock("bog_moss_block",
+                    () -> new BogMossBlock(BlockBehaviour.Properties
+                            .ofFullCopy(Blocks.MOSS_BLOCK)
+                            .sound(SoundType.MUD)
+                    ));
 
     public static final DeferredBlock<Block> RAW_SILVER_BLOCK = registerBlock("raw_silver_block",
             () -> new Block(BlockBehaviour.Properties

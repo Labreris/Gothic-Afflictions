@@ -185,11 +185,13 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.SILVER_BRICKS.get());
 
         tag(ModTags.Blocks.PEAT_PLANTS)
-                .add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS,
-                        Blocks.FERN, Blocks.LARGE_FERN,
-                        Blocks.PINK_PETALS, Blocks.SWEET_BERRY_BUSH)
-                .addTag(BlockTags.SMALL_FLOWERS)
-                .addTag(BlockTags.TALL_FLOWERS);
+                .add(
+                        Blocks.SHORT_GRASS,
+                        Blocks.TALL_GRASS,
+                        Blocks.FERN,
+                        Blocks.BLUE_ORCHID,
+                        Blocks.CORNFLOWER
+                );
 
         tag(BlockTags.ANIMALS_SPAWNABLE_ON)
                 .add(ModBlocks.GRASSY_PEAT.get());
