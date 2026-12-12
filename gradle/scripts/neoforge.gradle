@@ -1,0 +1,184 @@
+def modId = providers.gradleProperty('mod_id').get()
+def neoVersion = providers.gradleProperty('neo_version').get()
+
+def parchmentMinecraftVersion = providers.gradleProperty('parchment_minecraft_version').get()
+def parchmentMappingsVersion = providers.gradleProperty('parchment_mappings_version').get()
+
+def developmentLogLevel = providers.gradleProperty('mod_log_level')
+        .orElse('INFO')
+        .get()
+        .toLowerCase(Locale.ROOT)
+
+def registryLogging = providers.gradleProperty('mod_registry_logging')
+        .orElse('false')
+        .get()
+        .toBoolean()
+
+def mainSourceSet = sourceSets.getByName('main')
+
+def projectDirectory = layout.projectDirectory
+
+def runDirectory = projectDirectory.dir('run')
+def runModsDirectory = runDirectory.dir('mods')
+
+def sodiumModFile = runModsDirectory.file('gradle-managed-sodium.jar')
+
+def existingResources = projectDirectory.dir('src/main/resources')
+
+def generatedClientResources = projectDirectory.dir('src/generated/client')
+def generatedServerResources = projectDirectory.dir('src/generated/server')
+
+neoForge {
+    version = neoVersion
+
+    parchment {
+        minecraftVersion = parchmentMinecraftVersion
+        mappingsVersion = parchmentMappingsVersion
+    }
+
+    runs {
+        configureEach { run ->
+            run.disableIdeRun()
+
+            run.gameDirectory.set(runDirectory)
+
+            run.systemProperty(
+                    'forge.logging.console.level',
+                    developmentLogLevel
+            )
+
+            if (registryLogging) {
+                run.systemProperty(
+                        'forge.logging.markers',
+                        'REGISTRIES'
+                )
+            }
+        }
+
+        register('client') { run ->
+            run.client()
+
+            run.jvmArgument('--add-modules=jdk.incubator.vector')
+
+            run.systemProperty(
+                    'neoforge.enabledGameTestNamespaces',
+                    modId
+            )
+        }
+
+        register('server') { run ->
+            run.server()
+
+            run.programArgument('--nogui')
+
+            run.systemProperty(
+                    'neoforge.enabledGameTestNamespaces',
+                    modId
+            )
+        }
+
+        register('gameTestServer') { run ->
+            run.type.set('gameTestServer')
+
+            run.systemProperty(
+                    'neoforge.enabledGameTestNamespaces',
+                    modId
+            )
+        }
+
+        register('dataClient') { run ->
+            run.data()
+
+            run.programArguments.addAll(
+                    '--mod', modId,
+                    '--client',
+                    '--flat',
+                    '--output', generatedClientResources.asFile.absolutePath,
+                    '--existing', existingResources.asFile.absolutePath
+            )
+        }
+
+        register('dataServer') { run ->
+            run.data()
+
+            run.programArguments.addAll(
+                    '--mod', modId,
+                    '--server',
+                    '--flat',
+                    '--output', generatedServerResources.asFile.absolutePath,
+                    '--existing', existingResources.asFile.absolutePath
+            )
+        }
+    }
+
+    mods {
+        register(modId) { mod ->
+            mod.sourceSet(mainSourceSet)
+        }
+    }
+}
+
+// Sodium installation
+
+def installSodium = tasks.register('installSodium', Copy) {
+    group = 'mod development'
+    description = 'Installs Sodium into the development client.'
+
+    from {
+        configurations.getByName('sodiumRuntime')
+    }
+
+    into runModsDirectory
+
+    rename {
+        'gradle-managed-sodium.jar'
+    }
+}
+
+def removeSodium = tasks.register('removeSodium', Delete) {
+    group = 'mod development'
+    description = 'Removes Gradle-managed Sodium from the run directory.'
+
+    delete sodiumModFile
+}
+
+// Client
+
+tasks.named('runClient').configure { task ->
+    task.dependsOn(installSodium)
+    task.finalizedBy(removeSodium)
+}
+
+// Server
+
+tasks.named('runServer').configure { task ->
+    task.dependsOn(removeSodium)
+}
+
+tasks.named('runGameTestServer').configure { task ->
+    task.dependsOn(removeSodium)
+}
+
+// Data generation
+
+tasks.named('runDataClient').configure { task ->
+    task.group = 'data generation'
+    task.description = 'Generates client-side resources.'
+
+    task.dependsOn(removeSodium)
+}
+
+tasks.named('runDataServer').configure { task ->
+    task.group = 'data generation'
+    task.description = 'Generates server-side resources.'
+
+    task.dependsOn(removeSodium)
+    task.mustRunAfter('runDataClient')
+}
+
+tasks.register('runData') { task ->
+    task.group = 'data generation'
+    task.description = 'Generates both client-side and server-side resources.'
+
+    task.dependsOn('runDataClient', 'runDataServer')
+}
