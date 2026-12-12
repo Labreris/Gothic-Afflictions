@@ -35,6 +35,7 @@ public final class ModLanguageProvider extends LanguageProvider {
         registerSounds();
         registerEntities();
 
+	    registerJeiTranslations();
 	    registerJadeTranslations();
     }
 
@@ -209,6 +210,21 @@ public final class ModLanguageProvider extends LanguageProvider {
         entity("werewolf", "Werewolf");
         item("werewolf_spawn_egg", "Werewolf Spawn Egg");
     }
+
+	private void registerJeiTranslations() {
+		String prefix = "jei." + MOD_ID + ".info.";
+
+		add(prefix + "hematite", "A mineral used in crafting and the production " + "of polished hematite building materials.");
+		add(prefix + "hematite_powder", "A powdered form of hematite produced by grinding " + "hematite nuggets with a mortar and pestle.");
+		add(prefix + "bloodstone", "A material crafted from hematite, diamond " + "and blaze powder.");
+		add(prefix + "garlic", "A crop that can be harvested and converted " + "into garlic seeds.");
+		add(prefix + "garlic_seeds", "Seeds used to grow garlic crops.");
+		add(prefix + "mortar_and_pestle", "A grinding tool used to process ingredients " + "into powdered materials.");
+		add(prefix + "chisel", "A tool associated with the shaping and " + "stonecutting of hematite building materials.");
+		add(prefix + "silver_held_item", "Silver equipment deals additional damage " + "against undead creatures.");
+		add(prefix + "silver_armor", "Silver armor has a chance to rebuke " + "undead creatures.");
+		add(prefix + "ritual_dagger", "A ceremonial dagger intended for carving " + "runes into objects or beings.");
+	}
 
     private void registerJadeTranslations() {
         String prefix = "jade." + MOD_ID + ".";
