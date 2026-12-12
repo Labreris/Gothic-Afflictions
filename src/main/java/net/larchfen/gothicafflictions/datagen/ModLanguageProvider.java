@@ -35,6 +35,7 @@ public final class ModLanguageProvider extends LanguageProvider {
         registerSounds();
         registerEntities();
 
+	    registerJadeTranslations();
     }
 
     private void registerMaterials() {
@@ -209,6 +210,42 @@ public final class ModLanguageProvider extends LanguageProvider {
         item("werewolf_spawn_egg", "Werewolf Spawn Egg");
     }
 
+    private void registerJadeTranslations() {
+        String prefix = "jade." + MOD_ID + ".";
+        String configPrefix = "config.jade.plugin_" + MOD_ID;
+
+        // Plugin configuration
+        add(configPrefix, "Gothic Afflictions");
+        add(configPrefix + ".column_information", "Column Information");
+        add(configPrefix + ".garlic_crop_information", "Garlic Crop Information");
+
+        // Column information
+        add(prefix + "column.section", "Section: %s");
+        add(prefix + "column.axis", "Axis: %s");
+
+        add(prefix + "column.type.none", "Standalone");
+        add(prefix + "column.type.bottom", "Bottom");
+        add(prefix + "column.type.middle", "Middle");
+        add(prefix + "column.type.top", "Top");
+
+        // Ancient oak information
+        add(prefix + "trunk.section", "Trunk section: %s");
+
+        add(prefix + "trunk.type.none", "Standalone");
+        add(prefix + "trunk.type.middle", "Center");
+
+        add(prefix + "trunk.type.nw_corner", "Northwest Corner");
+        add(prefix + "trunk.type.north_side", "North Side");
+        add(prefix + "trunk.type.ne_corner", "Northeast Corner");
+        add(prefix + "trunk.type.east_side", "East Side");
+        add(prefix + "trunk.type.se_corner", "Southeast Corner");
+        add(prefix + "trunk.type.south_side", "South Side");
+        add(prefix + "trunk.type.sw_corner", "Southwest Corner");
+        add(prefix + "trunk.type.west_side", "West Side");
+
+        // Garlic crop information
+        add(prefix + "garlic.growth_stage", "Growth stage: %s");
+    }
 
     private void item(String path, String translation) {
         add("item." + MOD_ID + "." + path, translation);
