@@ -1,8 +1,10 @@
 package net.larchfen.gothicafflictions.worldgen.tree;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
+import net.larchfen.gothicafflictions.util.ModLogger;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -19,4 +21,9 @@ public class ModTrunkPlacers {
                             ModTrunkPlacer.CODEC
                     )
             );
+
+    public static void register(IEventBus eventBus) {
+        TRUNK_PLACERS.register(eventBus);
+        ModLogger.REGISTRY.debug("Attached trunk placer registry ({} entries)", TRUNK_PLACERS.getEntries().size());
+    }
 }

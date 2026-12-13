@@ -2,6 +2,7 @@ package net.larchfen.gothicafflictions.entity;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.entity.custom.WerewolfEntity;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -21,5 +22,6 @@ public class ModEntities {
 
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
+        ModLogger.REGISTRY.debug("Attached entity types registry ({} entries)", ENTITY_TYPES.getEntries().size());
     }
 }

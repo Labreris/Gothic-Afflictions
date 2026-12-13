@@ -28,9 +28,15 @@ public class ModArmorMaterials {
                 attribute.put(ArmorItem.Type.BODY, 5);
             }), SoundEvents.ARMOR_EQUIP_IRON,20, 0.0f,  0.0f, () -> ModItems.SILVER_INGOT.get());
 
-    private static Holder<ArmorMaterial> register(String name, EnumMap<ArmorItem.Type, Integer> typeProtection,
-                                                  Holder<SoundEvent> equipSound, int enchantability, float toughness, float knockbackResistance,
-                                                  Supplier<Item> ingredientItem) {
+    private static Holder<ArmorMaterial> register(
+            String name,
+            EnumMap<ArmorItem.Type, Integer> typeProtection,
+            Holder<SoundEvent> equipSound,
+            int enchantability,
+            float toughness,
+            float knockbackResistance,
+            Supplier<Item> ingredientItem
+    ) {
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(GothicAfflictions.MOD_ID, name);
         Supplier<Ingredient> ingredient = () -> Ingredient.of(ingredientItem.get());
         List<ArmorMaterial.Layer> layers = List.of(new ArmorMaterial.Layer(location));
@@ -40,7 +46,10 @@ public class ModArmorMaterials {
             typeMap.put(type, typeProtection.get(type));
         }
 
-        return Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, location,
-                new ArmorMaterial(typeProtection, enchantability, equipSound, ingredient, layers, toughness, knockbackResistance));
+        return Registry.registerForHolder(
+                BuiltInRegistries.ARMOR_MATERIAL,
+                location,
+                new ArmorMaterial(typeProtection, enchantability, equipSound, ingredient, layers, toughness, knockbackResistance)
+        );
     }
 }

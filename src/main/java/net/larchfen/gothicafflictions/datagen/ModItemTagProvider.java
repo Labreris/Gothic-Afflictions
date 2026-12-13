@@ -3,12 +3,12 @@ package net.larchfen.gothicafflictions.datagen;
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.ModBlocks;
 import net.larchfen.gothicafflictions.item.ModItems;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.larchfen.gothicafflictions.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -23,6 +23,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        ModLogger.DATAGEN.debug("Generating item tags");
 
         tag(ModTags.Items.STONECUTTABLE_HEMATITE)
                 .add(

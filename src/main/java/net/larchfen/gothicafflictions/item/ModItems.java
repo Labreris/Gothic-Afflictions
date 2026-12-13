@@ -6,11 +6,11 @@ import net.larchfen.gothicafflictions.entity.ModEntities;
 import net.larchfen.gothicafflictions.item.custom.ChiselItem;
 import net.larchfen.gothicafflictions.item.custom.HammerItem;
 import net.larchfen.gothicafflictions.item.custom.ScepterItem;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
-import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -212,5 +212,6 @@ public class ModItems {
 
         public static void register(IEventBus eventBus) {
             ITEMS.register(eventBus);
+            ModLogger.REGISTRY.debug("Attached items registry ({} entries)", ITEMS.getEntries().size());
         }
 }

@@ -1,11 +1,10 @@
 package net.larchfen.gothicafflictions.block;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
-import net.larchfen.gothicafflictions.block.custom.ColumnBlock;
-import net.larchfen.gothicafflictions.block.custom.GarlicCropBlock;
-import net.larchfen.gothicafflictions.block.custom.ModFlammableRotatedPillarBlock;
-import net.larchfen.gothicafflictions.block.custom.WideColumnBlock;
+import net.larchfen.gothicafflictions.block.custom.*;
 import net.larchfen.gothicafflictions.item.ModItems;
+import net.larchfen.gothicafflictions.util.ModLogger;
+import net.larchfen.gothicafflictions.util.ModTags;
 import net.larchfen.gothicafflictions.worldgen.tree.ModTreeGrowers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,13 +35,15 @@ public class ModBlocks {
     // 6. ADD RECIPES AND LOOTTABLE 7. ADD MINEABILITY
 
     public static final DeferredBlock<GrassBlock> GRASSY_PEAT = registerBlock("grassy_peat",
-            () -> new GrassBlock(BlockBehaviour.Properties
-                    .ofFullCopy(Blocks.GRASS_BLOCK)
+            () -> new RestrictedGrassBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK),
+                    ModTags.Blocks.PEAT_PLANTS
             ));
 
     public static final DeferredBlock<GrassBlock> PEAT_DIRT = registerBlock("peat_dirt",
-            () -> new GrassBlock(BlockBehaviour.Properties
-                    .ofFullCopy(Blocks.DIRT)
+            () -> new RestrictedGrassBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT),
+                    ModTags.Blocks.PEAT_PLANTS
             ));
 
     public static final DeferredBlock<Block> DUSKWOOD_SAPLING_ORANGE = registerBlock("duskwood_sapling_orange",
@@ -292,11 +293,12 @@ public class ModBlocks {
             }
             );
 
-    public static final DeferredBlock<MudBlock> BOG_MOSS_BLOCK = registerBlock("bog_moss_block",
-            () -> new MudBlock(BlockBehaviour.Properties
-                    .ofFullCopy(Blocks.MOSS_BLOCK)
-                    .sound(SoundType.MUD)
-            ));
+    public static final DeferredBlock<BogMossBlock> BOG_MOSS_BLOCK =
+            registerBlock("bog_moss_block",
+                    () -> new BogMossBlock(BlockBehaviour.Properties
+                            .ofFullCopy(Blocks.MOSS_BLOCK)
+                            .sound(SoundType.MUD)
+                    ));
 
     public static final DeferredBlock<Block> RAW_SILVER_BLOCK = registerBlock("raw_silver_block",
             () -> new Block(BlockBehaviour.Properties
@@ -481,6 +483,7 @@ public class ModBlocks {
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
+        ModLogger.REGISTRY.debug("Attached blocks registry ({} entries)", BLOCKS.getEntries().size());
     }
 
 }

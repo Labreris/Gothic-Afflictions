@@ -1,6 +1,7 @@
 package net.larchfen.gothicafflictions.worldgen.biome.region;
 
 import com.mojang.datafixers.util.Pair;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.larchfen.gothicafflictions.worldgen.biome.ModBiomes;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -29,8 +30,7 @@ public class OverworldRegion extends Region
                     ResourceKey<Biome>>> mapper
     ) {
         VanillaParameterOverlayBuilder builder = new VanillaParameterOverlayBuilder();
-        // Overlap Vanilla's parameters with our own for our COLD_BLUE biome.
-        // The parameters for this biome are chosen arbitrarily.
+        // Overlay the Dusklands climate range on vanilla biome parameters.
         new ParameterPointListBuilder()
                 .temperature(Temperature.span(Temperature.ICY, Temperature.FROZEN))
                 .humidity(Humidity.span(Humidity.NEUTRAL, Humidity.WET))
@@ -42,5 +42,6 @@ public class OverworldRegion extends Region
                 .build().forEach(parameterPoint -> builder.add(parameterPoint, ModBiomes.DUSKLANDS));
 
         builder.build().forEach(mapper);
+        ModLogger.WORLDGEN.debug("Applied Dusklands biome parameter overlay");
     }
 }

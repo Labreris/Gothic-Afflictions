@@ -18,6 +18,8 @@ public class ModTags {
 
         public static final TagKey<Block> MEGATREE_CENTERS = createTag("megatree_centers");
 
+        public static final TagKey<Block> PEAT_PLANTS = createTag("peat_plants");
+
         public static final TagKey<Block> NEEDS_SILVER_TOOL = createTag("needs_silver_tool");
         public static final TagKey<Block> INCORRECT_FOR_SILVER_TOOL = createTag("incorrect_for_silver_tool");
 

@@ -1,6 +1,7 @@
 package net.larchfen.gothicafflictions.sound;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -24,6 +25,7 @@ public class ModSounds {
 
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);
+        ModLogger.REGISTRY.debug("Attached sounds registry ({} entries)", SOUND_EVENTS.getEntries().size());
     }
 }
 
