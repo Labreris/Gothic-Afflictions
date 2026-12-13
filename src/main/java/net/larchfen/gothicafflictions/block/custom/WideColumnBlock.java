@@ -3,6 +3,7 @@ package net.larchfen.gothicafflictions.block.custom;
 import net.larchfen.gothicafflictions.block.ModBlocks;
 import net.larchfen.gothicafflictions.block.custom.properties.LargeDiscType;
 import net.larchfen.gothicafflictions.block.custom.properties.ModBlockStateProperties;
+import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.AxeItem;
@@ -19,8 +20,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.Nullable;
 
-import static java.lang.Math.abs;
-
+/** Resolves ancient oak cross-section textures from neighboring log blocks. */
 public class WideColumnBlock extends ModFlammableRotatedPillarBlock {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
     public static final EnumProperty<LargeDiscType> TYPE = ModBlockStateProperties.LARGE_DISC_TYPE;
@@ -31,8 +31,7 @@ public class WideColumnBlock extends ModFlammableRotatedPillarBlock {
                 .setValue(TYPE, LargeDiscType.NONE));
     }
 
-    //Because all of the 8 sections of the tree are locked in place and dont handle being rotated well, this code is there to help
-    //It's not very efficient but it works
+    /** Rotates the authored cross-section texture along with the pillar axis. */
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         state = super.rotate(state, rotation);
@@ -108,6 +107,7 @@ public class WideColumnBlock extends ModFlammableRotatedPillarBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        //noinspection resource
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Direction.Axis axis = context.getClickedFace().getAxis();
@@ -116,379 +116,286 @@ public class WideColumnBlock extends ModFlammableRotatedPillarBlock {
         state = state.setValue(
                 TYPE,
                 getType(level, pos, ModBlocks.HEARTWOOD_LOG.get(), ModBlocks.ANCIENT_OAK_LOG.get(), context));
+        if (!level.isClientSide()) {
+            ModLogger.BLOCK.trace("Resolved wide column at {} to {} on axis {}", pos, state.getValue(TYPE), axis);
+        }
         return state;
     }
-/*
-    @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
-        if (level.isClientSide) return;
 
-        LargeDiscType type = getType(level, pos);
-        if (state.getValue(TYPE) == type) return;
+    /**
+     * The legacy texture lookup tables are indexed by x, then z, then y, skipping
+     * the origin. Plane tables contain only offsets perpendicular to the log axis.
+     * Keeping them static avoids allocating fifteen arrays on every placement.
+     */
+    // 3x3 PLACEMENT
+    private static final LargeDiscType[] RELATIVE_POSITIONS_Y = {
+            LargeDiscType.NE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.SE_CORNER,
+            LargeDiscType.NORTH_SIDE,                         LargeDiscType.SOUTH_SIDE,
+            LargeDiscType.NW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.SW_CORNER,
+    };
 
-        state = state.setValue(
-                TYPE,
-                type);
-        level.setBlock(pos, state, 3);
-    }
-*/
+    private static final LargeDiscType[] RELATIVE_POSITIONS_X = {
+            LargeDiscType.NE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.SE_CORNER,
+            LargeDiscType.NORTH_SIDE,                         LargeDiscType.SOUTH_SIDE,
+            LargeDiscType.NW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.SW_CORNER,
+    };
+
+    private static final LargeDiscType[] RELATIVE_POSITIONS_Z = {
+            LargeDiscType.SE_CORNER,    LargeDiscType.EAST_SIDE, LargeDiscType.NE_CORNER,
+            LargeDiscType.SOUTH_SIDE,                            LargeDiscType.NORTH_SIDE,
+            LargeDiscType.SW_CORNER,    LargeDiscType.WEST_SIDE, LargeDiscType.NW_CORNER,
+    };
+    // 2x2 PLACEMENT (corners)
+    private static final LargeDiscType[] CORNER_POSITIONS_Y_SW = {
+            LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER,
+            LargeDiscType.SW_CORNER,                          LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_Y_SE = {
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.SE_CORNER,                          LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER,
+            LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_Y_NW = {
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER,                          LargeDiscType.NW_CORNER,
+            LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_Y_NE = {
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER,                          LargeDiscType.NE_CORNER,
+            LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_X_SW = {
+            LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER,                          LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_X_SE = {
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER,                          LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_X_NW = {
+            LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE,                          LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_X_NE = {
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,                          LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
+            LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_Z_SW = {
+            LargeDiscType.NONE,     LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.NONE,     LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.NONE,     LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.NONE,     LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
+            LargeDiscType.NONE,                              LargeDiscType.NW_CORNER,
+            LargeDiscType.NONE,     LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_Z_SE = {
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE,      LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.NONE,                               LargeDiscType.NE_CORNER,
+            LargeDiscType.NONE,      LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
+            LargeDiscType.NONE, LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
+            LargeDiscType.NONE, LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
+            LargeDiscType.NONE, LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_Z_NW = {
+            LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SW_CORNER,                          LargeDiscType.NONE,
+            LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+    };
+
+    private static final LargeDiscType[] CORNER_POSITIONS_Z_NE = {
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
+            LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SE_CORNER,                          LargeDiscType.NONE,
+            LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
+            LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
+    };
+
+
+    /**
+     * Reads each requested neighbor exactly once, preserving the original iteration order.
+     *
+     * @param axis 1 for Y, 2 for X, 3 for Z, or any other value for all 26 neighbors
+     */
     public BlockState[] getSurroundingNeighbors(Level level, BlockPos pos, int axis) {
-        BlockState[] allNeighborBlocks = new BlockState[26];
-        BlockState[] allNeighborBlocksY = new BlockState[8];
-        BlockState[] allNeighborBlocksX = new BlockState[8];
-        BlockState[] allNeighborBlocksZ = new BlockState[8];
-
-        int i = 0;
-        int l = 0;
-        int t = 0;
-        int j = 0;
+        boolean planeOnly = axis >= 1 && axis <= 3;
+        BlockState[] neighbors = new BlockState[planeOnly ? 8 : 26];
+        int index = 0;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
                 for (int y = -1; y <= 1; y++) {
-                    if (x == 0 && z == 0 && y == 0) continue;
-                    if(y == 0) {
-                        allNeighborBlocksY[l] = level.getBlockState(pos.offset(x, y, z));
-                        l++;
+                    if (x == 0 && y == 0 && z == 0) {
+                        continue;
                     }
-                    if (x == 0) {
-                        allNeighborBlocksX[t] = level.getBlockState(pos.offset(x, y, z));
-                        t++;
+                    if ((axis == 1 && y != 0) || (axis == 2 && x != 0) || (axis == 3 && z != 0)) {
+                        continue;
                     }
-                    if (z == 0) {
-                        allNeighborBlocksZ[j] = level.getBlockState(pos.offset(x, y, z));
-                        j++;
-                    }
-                    allNeighborBlocks[i] = level.getBlockState(pos.offset(x, y, z));
-                    i++;
+                    neighbors[index++] = level.getBlockState(cursor.setWithOffset(pos, x, y, z));
                 }
-
             }
         }
-        if(axis == 1) {
-            // Y axis
-            return allNeighborBlocksY;
-        } else if(axis == 2) {
-            // X axis
-            return allNeighborBlocksX;
-        } else if(axis == 3) {
-            // Z axis
-            return allNeighborBlocksZ;
-        } else return allNeighborBlocks;
+        return neighbors;
     }
 
-    public LargeDiscType getType(Level level, BlockPos pos, Block centerBlock, Block sideBlock, BlockPlaceContext context) {
+    /**
+     * Prefers an aligned heartwood center over an aligned corner log. All matching
+     * neighbors retain their original precedence, including a corner mapping to NONE.
+     */
+    public LargeDiscType getType(Level level, BlockPos pos, Block centerBlock, Block sideBlock,
+                                 BlockPlaceContext context) {
+        Direction.Axis axis = context.getClickedFace().getAxis();
         BlockState[] neighbors = getSurroundingNeighbors(level, pos, 0);
-        BlockState[] neighborsY = getSurroundingNeighbors(level, pos, 1);
-        BlockState[] neighborsX = getSurroundingNeighbors(level, pos, 2);
-        BlockState[] neighborsZ = getSurroundingNeighbors(level, pos, 3);
-
-        // 3x3 PLACEMENT
-        LargeDiscType[] relativePositionsY = {
-                LargeDiscType.NE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.SE_CORNER,
-                LargeDiscType.NORTH_SIDE,                         LargeDiscType.SOUTH_SIDE,
-                LargeDiscType.NW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.SW_CORNER,
+        LargeDiscType[] plane = switch (axis) {
+            case X -> RELATIVE_POSITIONS_X;
+            case Y -> RELATIVE_POSITIONS_Y;
+            case Z -> RELATIVE_POSITIONS_Z;
         };
-
-        LargeDiscType[] relativePositionsX = {
-                LargeDiscType.NE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.SE_CORNER,
-                LargeDiscType.NORTH_SIDE,                         LargeDiscType.SOUTH_SIDE,
-                LargeDiscType.NW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.SW_CORNER,
-        };
-
-        LargeDiscType[] relativePositionsZ = {
-                LargeDiscType.SE_CORNER,    LargeDiscType.EAST_SIDE, LargeDiscType.NE_CORNER,
-                LargeDiscType.SOUTH_SIDE,                            LargeDiscType.NORTH_SIDE,
-                LargeDiscType.SW_CORNER,    LargeDiscType.WEST_SIDE, LargeDiscType.NW_CORNER,
-        };
-        // 2x2 PLACEMENT (corners)
-        LargeDiscType[] cornerPositionsY_SW = {
-                LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER,
-                LargeDiscType.SW_CORNER,                          LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
-        };
-
-        LargeDiscType[] cornerPositionsY_SE = {
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.SE_CORNER,                          LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER,
-                LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
-        };
-
-        LargeDiscType[] cornerPositionsY_NW = {
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER,                          LargeDiscType.NW_CORNER,
-                LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
-        };
-
-        LargeDiscType[] cornerPositionsY_NE = {
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER,                          LargeDiscType.NE_CORNER,
-                LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER
-        };
-
-        LargeDiscType[] cornerPositionsX_SW = {
-                LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER,                          LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE
-        };
-
-        LargeDiscType[] cornerPositionsX_SE = {
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER,                          LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.NONE,
-        };
-
-        LargeDiscType[] cornerPositionsX_NW = {
-                LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE,                          LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-        };
-
-        LargeDiscType[] cornerPositionsX_NE = {
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,                          LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NONE, LargeDiscType.NW_CORNER, LargeDiscType.SW_CORNER,
-        };
-
-        LargeDiscType[] cornerPositionsZ_SW = {
-                LargeDiscType.NONE,     LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.NONE,     LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.NONE,     LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.NONE,     LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
-                LargeDiscType.NONE,                              LargeDiscType.NW_CORNER,
-                LargeDiscType.NONE,     LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-
-        };
-
-        LargeDiscType[] cornerPositionsZ_SE = {
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE,      LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.NONE,                               LargeDiscType.NE_CORNER,
-                LargeDiscType.NONE,      LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.NONE, LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
-                LargeDiscType.NONE, LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER,
-                LargeDiscType.NONE, LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER
-        };
-
-        LargeDiscType[] cornerPositionsZ_NW = {
-                LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SW_CORNER,                          LargeDiscType.NONE,
-                LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-        };
-
-        LargeDiscType[] cornerPositionsZ_NE = {
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.NONE,      LargeDiscType.NONE,
-                LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SE_CORNER,                          LargeDiscType.NONE,
-                LargeDiscType.SE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.SW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
-        };
-
-        /*
-        LargeDiscType[] relativePositionsY = {
-                LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER, LargeDiscType.NE_CORNER,
-                LargeDiscType.EAST_SIDE, LargeDiscType.EAST_SIDE, LargeDiscType.EAST_SIDE,
-                LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER, LargeDiscType.SE_CORNER,
-                LargeDiscType.NORTH_SIDE,LargeDiscType.NORTH_SIDE,LargeDiscType.NORTH_SIDE,
-                LargeDiscType.MIDDLE,                             LargeDiscType.MIDDLE,
-                LargeDiscType.SOUTH_SIDE,LargeDiscType.SOUTH_SIDE,LargeDiscType.SOUTH_SIDE,
-                LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NW_CORNER,
-                LargeDiscType.WEST_SIDE, LargeDiscType.WEST_SIDE, LargeDiscType.WEST_SIDE,
-                LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER, LargeDiscType.SW_CORNER
-        };
-
-        LargeDiscType[] relativePositionsX = {
-                LargeDiscType.NE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.SE_CORNER,
-                LargeDiscType.NORTH_SIDE,LargeDiscType.MIDDLE,    LargeDiscType.SOUTH_SIDE,
-                LargeDiscType.NW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.SW_CORNER,
-                LargeDiscType.NE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.SE_CORNER,
-                LargeDiscType.NORTH_SIDE,                         LargeDiscType.SOUTH_SIDE,
-                LargeDiscType.NW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.SW_CORNER,
-                LargeDiscType.NE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.SE_CORNER,
-                LargeDiscType.NORTH_SIDE,LargeDiscType.MIDDLE,    LargeDiscType.SOUTH_SIDE,
-                LargeDiscType.NW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.SW_CORNER,
-        };
-
-        LargeDiscType[] relativePositionsZ = {
-                LargeDiscType.SE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.NE_CORNER,
-                LargeDiscType.SE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.NE_CORNER,
-                LargeDiscType.SE_CORNER, LargeDiscType.EAST_SIDE, LargeDiscType.NE_CORNER,
-                LargeDiscType.SOUTH_SIDE,LargeDiscType.MIDDLE,    LargeDiscType.NORTH_SIDE,
-                LargeDiscType.SOUTH_SIDE,                         LargeDiscType.NORTH_SIDE,
-                LargeDiscType.SOUTH_SIDE,LargeDiscType.MIDDLE,    LargeDiscType.NORTH_SIDE,
-                LargeDiscType.SW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.NW_CORNER,
-                LargeDiscType.SW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.NW_CORNER,
-                LargeDiscType.SW_CORNER, LargeDiscType.WEST_SIDE, LargeDiscType.NW_CORNER
-        };
-
-        LargeDiscType[] cardinalPositionsY = {
-                LargeDiscType.EAST_SIDE, LargeDiscType.NORTH_SIDE, LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.SOUTH_SIDE, LargeDiscType.WEST_SIDE,
-        };
-
-        LargeDiscType[] cornerPositionsY = {
-                LargeDiscType.NE_CORNER, LargeDiscType.NW_CORNER, LargeDiscType.NONE,
-                LargeDiscType.NONE, LargeDiscType.SE_CORNER, LargeDiscType.SW_CORNER,
-        };
-
-
-        for (int i = 0; i < neighbors.length; i++) {
-
-            if (neighbors[i].getBlock() == centerBlock && neighbors[i].getValue(AXIS) == context.getClickedFace().getAxis()) {
-                if(neighbors[i].getValue(AXIS) == Direction.Axis.Y) {
-                    return relativePositionsY[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.X) {
-                    return relativePositionsX[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.Z) {
-                    return relativePositionsZ[i];
-                }
-            }
-
-        }
-        */
-
-        // Detects 3x3 heartwood centers in the Y axis
-        for (int i = 0; i < neighborsY.length; i++) {
-
-            if (neighborsY[i].getBlock() == centerBlock && neighborsY[i].getBlock() != sideBlock && neighborsY[i].getValue(AXIS) == context.getClickedFace().getAxis()) {
-                if(neighborsY[i].getValue(AXIS) == Direction.Axis.Y) {
-                    return relativePositionsY[i];
-                }
-            }
-        }
-        // Detects 3x3 heartwood centers in the X axis
-        for (int i = 0; i < neighborsX.length; i++) {
-
-            if (neighborsX[i].getBlock() == centerBlock && neighborsX[i].getValue(AXIS) == context.getClickedFace().getAxis()) {
-                if(neighborsX[i].getValue(AXIS) == Direction.Axis.X) {
-                    return relativePositionsX[i];
-                }
-            }
-
-        }
-        // Detects 3x3 heartwood centers in the Z axis
-        for (int i = 0; i < neighborsZ.length; i++) {
-
-            if (neighborsZ[i].getBlock() == centerBlock && neighborsZ[i].getValue(AXIS) == context.getClickedFace().getAxis()) {
-                if(neighborsZ[i].getValue(AXIS) == Direction.Axis.Z) {
-                    return relativePositionsZ[i];
-                }
-            }
-
-        }
-        // Detects 2x2 corners in the Y axis
-        for (int i = 0; i < neighbors.length; i++) {
-
-            if (neighbors[i].getBlock() != centerBlock && neighbors[i].getBlock() == sideBlock && neighbors[i].getValue(AXIS) == context.getClickedFace().getAxis()) {
-
-                if(neighbors[i].getValue(AXIS) == Direction.Axis.Y) {
-                    if(neighbors[i].getValue(TYPE) == LargeDiscType.NE_CORNER) {
-                        return cornerPositionsY_NE[i];
-                    } else if(neighbors[i].getValue(TYPE) == LargeDiscType.NW_CORNER) {
-                        return cornerPositionsY_NW[i];
-                    } else if(neighbors[i].getValue(TYPE) == LargeDiscType.SE_CORNER) {
-                        return cornerPositionsY_SE[i];
-                    } else if(neighbors[i].getValue(TYPE) == LargeDiscType.SW_CORNER) {
-                        return cornerPositionsY_SW[i];
+        int index = 0;
+        int planeIndex = 0;
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                for (int y = -1; y <= 1; y++) {
+                    if (x == 0 && y == 0 && z == 0) {
+                        continue;
                     }
-                }
-
-            }
-        }
-        // Detects 2x2 corners in the X axis
-        for (int i = 0; i < neighbors.length; i++) {
-
-            if (neighbors[i].getBlock() != centerBlock && neighbors[i].getBlock() == sideBlock && neighbors[i].getValue(AXIS) == context.getClickedFace().getAxis()) {
-                if(neighbors[i].getValue(AXIS) == Direction.Axis.X && neighbors[i].getValue(TYPE) == LargeDiscType.NE_CORNER) {
-                    return cornerPositionsX_NE[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.X && neighbors[i].getValue(TYPE) == LargeDiscType.NW_CORNER) {
-                    return cornerPositionsX_NW[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.X && neighbors[i].getValue(TYPE) == LargeDiscType.SE_CORNER) {
-                    return cornerPositionsX_SE[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.X && neighbors[i].getValue(TYPE) == LargeDiscType.SW_CORNER) {
-                    return cornerPositionsX_SW[i];
+                    BlockState neighbor = neighbors[index++];
+                    boolean inPlane = switch (axis) {
+                        case X -> x == 0;
+                        case Y -> y == 0;
+                        case Z -> z == 0;
+                    };
+                    if (!inPlane) {
+                        continue;
+                    }
+                    if (neighbor.is(centerBlock) && (axis == Direction.Axis.Z || !neighbor.is(sideBlock))
+                            && neighbor.getValue(AXIS) == axis) {
+                        return plane[planeIndex];
+                    }
+                    planeIndex++;
                 }
             }
         }
-        // Detects 2x2 corners in the Z axis
         for (int i = 0; i < neighbors.length; i++) {
-
-            if (neighbors[i].getBlock() != centerBlock && neighbors[i].getBlock() == sideBlock && neighbors[i].getValue(AXIS) == context.getClickedFace().getAxis()) {
-                if(neighbors[i].getValue(AXIS) == Direction.Axis.Z && neighbors[i].getValue(TYPE) == LargeDiscType.NE_CORNER) {
-                    return cornerPositionsZ_NE[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.Z && neighbors[i].getValue(TYPE) == LargeDiscType.NW_CORNER) {
-                    return cornerPositionsZ_NW[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.Z && neighbors[i].getValue(TYPE) == LargeDiscType.SE_CORNER) {
-                    return cornerPositionsZ_SE[i];
-                } else if(neighbors[i].getValue(AXIS) == Direction.Axis.Z && neighbors[i].getValue(TYPE) == LargeDiscType.SW_CORNER) {
-                    return cornerPositionsZ_SW[i];
-                }
+            BlockState neighbor = neighbors[i];
+            if (neighbor.is(centerBlock) || !neighbor.is(sideBlock) || neighbor.getValue(AXIS) != axis) {
+                continue;
+            }
+            LargeDiscType[] corners = cornerTable(axis, neighbor.getValue(TYPE));
+            if (corners != null) {
+                return corners[i];
             }
         }
         return LargeDiscType.NONE;
     }
+
+    /** Returns the legacy 2x2 texture mapping for a corner; other disc types are not anchors. */
+    private static LargeDiscType[] cornerTable(Direction.Axis axis, LargeDiscType type) {
+        return switch (axis) {
+            case X -> switch (type) {
+                case NE_CORNER -> CORNER_POSITIONS_X_NE;
+                case NW_CORNER -> CORNER_POSITIONS_X_NW;
+                case SE_CORNER -> CORNER_POSITIONS_X_SE;
+                case SW_CORNER -> CORNER_POSITIONS_X_SW;
+                default -> null;
+            };
+            case Y -> switch (type) {
+                case NE_CORNER -> CORNER_POSITIONS_Y_NE;
+                case NW_CORNER -> CORNER_POSITIONS_Y_NW;
+                case SE_CORNER -> CORNER_POSITIONS_Y_SE;
+                case SW_CORNER -> CORNER_POSITIONS_Y_SW;
+                default -> null;
+            };
+            case Z -> switch (type) {
+                case NE_CORNER -> CORNER_POSITIONS_Z_NE;
+                case NW_CORNER -> CORNER_POSITIONS_Z_NW;
+                case SE_CORNER -> CORNER_POSITIONS_Z_SE;
+                case SW_CORNER -> CORNER_POSITIONS_Z_SW;
+                default -> null;
+            };
+        };
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(TYPE, AXIS);
@@ -506,4 +413,3 @@ public class WideColumnBlock extends ModFlammableRotatedPillarBlock {
         return super.getToolModifiedState(state, context, itemAbility, simulate);
     }
 }
-

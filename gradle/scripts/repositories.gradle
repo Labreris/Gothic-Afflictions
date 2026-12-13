@@ -1,0 +1,33 @@
+repositories {
+    maven {
+        name = 'MinecraftForge'
+        url = uri('https://maven.minecraftforge.net/')
+    }
+
+    maven {
+        name = 'BlameJared'
+        url = uri('https://maven.blamejared.com/')
+    }
+
+    maven {
+        name = 'CaffeineMC'
+        url = uri('https://maven.caffeinemc.net/releases')
+
+        content {
+            includeGroup 'net.caffeinemc'
+        }
+    }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = uri('https://api.modrinth.com/maven')
+            }
+        }
+
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}

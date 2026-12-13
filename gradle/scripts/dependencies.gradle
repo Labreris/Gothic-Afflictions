@@ -1,0 +1,26 @@
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+
+    sodiumRuntime {
+        canBeResolved = true
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+dependencies {
+    // TerraBlender
+    implementation "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+
+    // Jade
+    compileOnly "maven.modrinth:nvQzSEkH:${jade_version_id}"
+    localRuntime "maven.modrinth:nvQzSEkH:${jade_version_id}"
+
+    // JEI
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // Sodium
+    sodiumRuntime "net.caffeinemc:sodium-neoforge:${sodium_version}+mc${minecraft_version}"
+}

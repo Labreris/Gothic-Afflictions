@@ -1,0 +1,16 @@
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+
+            artifactId = project.mod_id
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'localModRepository'
+            url = layout.projectDirectory.dir('repo').asFile.toURI()
+        }
+    }
+}

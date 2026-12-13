@@ -1,0 +1,19 @@
+sourceSets {
+    main {
+        resources {
+            setSrcDirs([
+                    'src/main/resources',
+                    'src/generated/client',
+                    'src/generated/server'
+            ])
+
+            exclude '**/*.bbmodel'
+            exclude '**/.cache/**'
+        }
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    filteringCharset = 'UTF-8'
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
