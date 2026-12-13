@@ -63,3 +63,4 @@ replay_pid*.log
 .env.*
 !.env.example
 /src/generated/
+mapping-overrides.json
