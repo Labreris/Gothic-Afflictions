@@ -48,7 +48,7 @@ public class ModOverworldBiomes {
 
         return new Biome.BiomeBuilder()
                 .hasPrecipitation(true)
-                .temperature(4.0F)
+                .temperature(0.2F)
                 .downfall(1.0F)
                 .specialEffects(
                         (new BiomeSpecialEffects.Builder()
