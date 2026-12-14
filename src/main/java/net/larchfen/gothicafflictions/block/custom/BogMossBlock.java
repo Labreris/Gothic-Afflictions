@@ -14,6 +14,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.AzaleaBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.MossBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,7 +27,10 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.util.TriState;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -39,7 +43,7 @@ public class BogMossBlock extends MossBlock {
     }
 
     @Override
-    public MapCodec<MossBlock> codec() {
+    public @NotNull MapCodec<MossBlock> codec() {
         return CODEC;
     }
 
@@ -50,30 +54,12 @@ public class BogMossBlock extends MossBlock {
                 && ! (plant.getBlock() instanceof AzaleaBlock);
     }
 
-    @Override
-    public TriState canSustainPlant(
-            BlockState state,
-            BlockGetter level,
-            BlockPos soilPosition,
-            Direction facing,
-            BlockState plant
-    ) {
-        return facing == Direction.UP && isSupportedPlant(plant)
-                ? TriState.TRUE : TriState.FALSE;
-    }
-
-    @Override
-    public void performBonemeal(
-            ServerLevel level,
-            RandomSource random,
-            BlockPos pos,
-            BlockState state
-    ) {
+    private @NotNull VegetationPatchConfiguration createVegetationConfiguration() {
         List<BlockState> plants = BuiltInRegistries.BLOCK
                 .getTag(ModTags.Blocks.PEAT_PLANTS)
                 .map(tag -> tag.stream()
                         .map(Holder::value)
-                        .map(block -> block.defaultBlockState())
+                        .map(Block::defaultBlockState)
                         .filter(BogMossBlock::isSupportedPlant)
                         .toList())
                 .orElse(List.of());
@@ -103,7 +89,7 @@ public class BogMossBlock extends MossBlock {
                 List.of()
         );
 
-        var configuration = new VegetationPatchConfiguration(
+        return new VegetationPatchConfiguration(
                 BlockTags.MOSS_REPLACEABLE,
                 BlockStateProvider.simple(this),
                 Holder.direct(vegetationFeature),
@@ -115,6 +101,28 @@ public class BogMossBlock extends MossBlock {
                 UniformInt.of(1, 2),
                 0.75F
         );
+    }
+
+    @Override
+    public @NotNull TriState canSustainPlant(
+            @NotNull BlockState state,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos soilPosition,
+            @NotNull Direction facing,
+            @NotNull BlockState plant
+    ) {
+        return facing == Direction.UP && isSupportedPlant(plant)
+                ? TriState.TRUE : TriState.FALSE;
+    }
+
+    @Override
+    public void performBonemeal(
+            @NotNull ServerLevel level,
+            @NotNull RandomSource random,
+            @NotNull BlockPos pos,
+            @NotNull BlockState state
+    ) {
+        VegetationPatchConfiguration configuration = createVegetationConfiguration();
 
         Feature.VEGETATION_PATCH.place(
                 configuration,
@@ -123,5 +131,14 @@ public class BogMossBlock extends MossBlock {
                 random,
                 pos.above()
         );
+    }
+
+    @Override
+    protected @NotNull VoxelShape getBlockSupportShape(
+            @NotNull BlockState state,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos
+    ) {
+        return Shapes.block();
     }
 }
