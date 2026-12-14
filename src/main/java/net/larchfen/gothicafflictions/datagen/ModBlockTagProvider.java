@@ -202,7 +202,11 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.VALID_SPAWN)
                 .add(ModBlocks.GRASSY_PEAT.get());
 
+        tag(BlockTags.DIRT)
+                .add(ModBlocks.PEAT_DIRT.get());
 
+        tag(BlockTags.DIRT)
+                .add(ModBlocks.GRASSY_PEAT.get());
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(ModBlocks.GRASSY_PEAT.get())

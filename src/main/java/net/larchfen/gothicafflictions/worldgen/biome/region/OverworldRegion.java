@@ -32,7 +32,7 @@ public class OverworldRegion extends Region
         VanillaParameterOverlayBuilder builder = new VanillaParameterOverlayBuilder();
         // Overlay the Dusklands climate range on vanilla biome parameters.
         new ParameterPointListBuilder()
-                .temperature(Temperature.span(Temperature.ICY, Temperature.FROZEN))
+                .temperature(Temperature.ICY)
                 .humidity(Humidity.span(Humidity.NEUTRAL, Humidity.WET))
                 .continentalness(Continentalness.span(Continentalness.MID_INLAND, Continentalness.FAR_INLAND))
                 .erosion(Erosion.EROSION_6)

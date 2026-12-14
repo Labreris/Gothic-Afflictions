@@ -34,17 +34,29 @@ public class ModBlocks {
     // 1. ADD IT HERE 2. ADD TO CREATIVE MENU 3. ADD IT IN CORRECT DATAGEN CLASSES 4. ADD ASSETS 5. ADD TRANSLATION
     // 6. ADD RECIPES AND LOOTTABLE 7. ADD MINEABILITY
 
-    public static final DeferredBlock<GrassBlock> GRASSY_PEAT = registerBlock("grassy_peat",
-            () -> new RestrictedGrassBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK),
-                    ModTags.Blocks.PEAT_PLANTS
+    public static final DeferredBlock<Block> PEAT_DIRT = registerBlock("peat_dirt",
+            () -> new SnowyDirtBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT)
             ));
 
-    public static final DeferredBlock<GrassBlock> PEAT_DIRT = registerBlock("peat_dirt",
-            () -> new RestrictedGrassBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT),
-                    ModTags.Blocks.PEAT_PLANTS
+    public static final DeferredBlock<GrassLikeBlock> GRASSY_PEAT = registerBlock("grassy_peat",
+            () -> new GrassLikeBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK),
+                    ModBlocks.PEAT_DIRT.get()
             ));
+
+    public static final DeferredBlock<BogMossBlock> BOG_MOSS_BLOCK = registerBlock("bog_moss_block",
+            () -> new BogMossBlock(BlockBehaviour.Properties
+                    .ofFullCopy(Blocks.MOSS_BLOCK)
+                    .sound(SoundType.MUD)) {
+
+                @Override
+                protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+                    return Blocks.MUD.defaultBlockState().getCollisionShape(level, pos, context);
+                }
+            }
+
+            );
 
     public static final DeferredBlock<Block> DUSKWOOD_SAPLING_ORANGE = registerBlock("duskwood_sapling_orange",
             () -> new MangrovePropaguleBlock(ModTreeGrowers.DUSKWOOD_ORANGE,BlockBehaviour.Properties
@@ -293,12 +305,6 @@ public class ModBlocks {
             }
             );
 
-    public static final DeferredBlock<BogMossBlock> BOG_MOSS_BLOCK =
-            registerBlock("bog_moss_block",
-                    () -> new BogMossBlock(BlockBehaviour.Properties
-                            .ofFullCopy(Blocks.MOSS_BLOCK)
-                            .sound(SoundType.MUD)
-                    ));
 
     public static final DeferredBlock<Block> RAW_SILVER_BLOCK = registerBlock("raw_silver_block",
             () -> new Block(BlockBehaviour.Properties
