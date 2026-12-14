@@ -15,8 +15,8 @@ public class ModBiomes {
     public static final ResourceKey<Biome> DUSKLANDS = registerBiomeKey("dusklands");
 
     public static void registerBiomes() {
-        Regions.register(new OverworldRegion(ResourceLocation.fromNamespaceAndPath(GothicAfflictions.MOD_ID, "gothicafflictions_overworld"), 20));
-        ModLogger.WORLDGEN.info("Registered Gothic Afflictions overworld region (weight 20)");
+        Regions.register(new OverworldRegion(ResourceLocation.fromNamespaceAndPath(GothicAfflictions.MOD_ID, "gothicafflictions_overworld"), 30));
+        ModLogger.WORLDGEN.info("Registered Gothic Afflictions overworld region (weight 30)");
     }
 
     public static void bootstrap(BootstrapContext<Biome> context) {
