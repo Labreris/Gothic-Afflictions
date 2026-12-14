@@ -1,8 +1,11 @@
 package net.larchfen.gothicafflictions.event;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
+import net.larchfen.gothicafflictions.block.ModBlocks;
+import net.larchfen.gothicafflictions.config.ModCommonConfig;
 import net.larchfen.gothicafflictions.entity.ModEntities;
 import net.larchfen.gothicafflictions.entity.custom.WerewolfEntity;
+import net.larchfen.gothicafflictions.item.ModItems;
 import net.larchfen.gothicafflictions.util.ModLogger;
 import net.larchfen.gothicafflictions.worldgen.biome.ModBiomes;
 import net.larchfen.gothicafflictions.worldgen.biome.ModMaterialRules;
@@ -26,10 +29,14 @@ public final class ModEventBusEvents {
     public static void commonSetup(FMLCommonSetupEvent event) {
         ModLogger.CORE.debug("Scheduling common setup");
         event.enqueueWork(() -> {
-            ModBiomes.registerBiomes();
-            SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, GothicAfflictions.MOD_ID, ModMaterialRules.makeRules());
+            try (var timer = ModLogger.WORLDGEN.time("TerraBlender region and surface rule registration")) {
+                ModBiomes.registerBiomes();
+                SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, GothicAfflictions.MOD_ID, ModMaterialRules.makeRules());
+            }
             ModLogger.WORLDGEN.info("Registered overworld surface rules");
-            ModLogger.CORE.info("Common setup complete");
+            if (ModCommonConfig.LOG_STARTUP_SUMMARY.getAsBoolean()) {
+                ModLogger.CORE.info("Common setup complete: {} blocks, {} items, {} entity types", ModBlocks.BLOCKS.getEntries().size(), ModItems.ITEMS.getEntries().size(), ModEntities.ENTITY_TYPES.getEntries().size());
+            }
         });
     }
 

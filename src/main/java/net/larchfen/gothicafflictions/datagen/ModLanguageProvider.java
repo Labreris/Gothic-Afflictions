@@ -1,6 +1,7 @@
 package net.larchfen.gothicafflictions.datagen;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
+import net.larchfen.gothicafflictions.config.ModConfigTranslations;
 import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -35,8 +36,9 @@ public final class ModLanguageProvider extends LanguageProvider {
         registerSounds();
         registerEntities();
 
-	    registerJeiTranslations();
-	    registerJadeTranslations();
+        registerJeiTranslations();
+        registerJadeTranslations();
+        registerConfigTranslations();
     }
 
     private void registerMaterials() {
@@ -211,20 +213,20 @@ public final class ModLanguageProvider extends LanguageProvider {
         item("werewolf_spawn_egg", "Werewolf Spawn Egg");
     }
 
-	private void registerJeiTranslations() {
-		String prefix = "jei." + MOD_ID + ".info.";
+    private void registerJeiTranslations() {
+        String prefix = "jei." + MOD_ID + ".info.";
 
-		add(prefix + "hematite", "A mineral used in crafting and the production " + "of polished hematite building materials.");
-		add(prefix + "hematite_powder", "A powdered form of hematite produced by grinding " + "hematite nuggets with a mortar and pestle.");
-		add(prefix + "bloodstone", "A material crafted from hematite, diamond " + "and blaze powder.");
-		add(prefix + "garlic", "A crop that can be harvested and converted " + "into garlic seeds.");
-		add(prefix + "garlic_seeds", "Seeds used to grow garlic crops.");
-		add(prefix + "mortar_and_pestle", "A grinding tool used to process ingredients " + "into powdered materials.");
-		add(prefix + "chisel", "A tool associated with the shaping and " + "stonecutting of hematite building materials.");
-		add(prefix + "silver_held_item", "Silver equipment deals additional damage " + "against undead creatures.");
-		add(prefix + "silver_armor", "Silver armor has a chance to rebuke " + "undead creatures.");
-		add(prefix + "ritual_dagger", "A ceremonial dagger intended for carving " + "runes into objects or beings.");
-	}
+        add(prefix + "hematite", "A mineral used in crafting and the production " + "of polished hematite building materials.");
+        add(prefix + "hematite_powder", "A powdered form of hematite produced by grinding " + "hematite nuggets with a mortar and pestle.");
+        add(prefix + "bloodstone", "A material crafted from hematite, diamond " + "and blaze powder.");
+        add(prefix + "garlic", "A crop that can be harvested and converted " + "into garlic seeds.");
+        add(prefix + "garlic_seeds", "Seeds used to grow garlic crops.");
+        add(prefix + "mortar_and_pestle", "A grinding tool used to process ingredients " + "into powdered materials.");
+        add(prefix + "chisel", "A tool associated with the shaping and " + "stonecutting of hematite building materials.");
+        add(prefix + "silver_held_item", "Silver equipment deals additional damage " + "against undead creatures.");
+        add(prefix + "silver_armor", "Silver armor has a chance to rebuke " + "undead creatures.");
+        add(prefix + "ritual_dagger", "A ceremonial dagger intended for carving " + "runes into objects or beings.");
+    }
 
     private void registerJadeTranslations() {
         String prefix = "jade." + MOD_ID + ".";
@@ -261,6 +263,39 @@ public final class ModLanguageProvider extends LanguageProvider {
 
         // Garlic crop information
         add(prefix + "garlic.growth_stage", "Growth stage: %s");
+    }
+
+    private void registerConfigTranslations() {
+        add(ModConfigTranslations.PREFIX + "title", "Gothic Afflictions Configuration");
+        add(ModConfigTranslations.PREFIX + "section.gothicafflictions.common.toml", "Common Settings");
+        add(ModConfigTranslations.PREFIX + "section.gothicafflictions.common.toml.title", "Gothic Afflictions Common Settings");
+        add(ModConfigTranslations.PREFIX + "section.gothicafflictions.server.toml", "World Settings");
+        add(ModConfigTranslations.PREFIX + "section.gothicafflictions.server.toml.title", "Gothic Afflictions World Settings");
+
+        configSection("logging", "Logging");
+        configOption("verboseCategories", "Verbose Log Categories");
+        configOption("startupSummary", "Log Startup Summary");
+
+        configSection("hammer", "Hammers");
+        configOption("radius", "Mining Radius");
+
+        configSection("silver", "Silver");
+        configOption("undeadDamageBonus", "Bonus Damage Against Undead");
+        configOption("rebukeChancePerPiece", "Rebuke Chance per Armor Piece");
+        configOption("rebukeWeaknessTicks", "Rebuke Weakness Duration (ticks)");
+
+        configSection("ritualDagger", "Ritual Dagger");
+        configOption("witherTicks", "Wither Duration (ticks)");
+        configOption("witherAmplifier", "Wither Amplifier");
+    }
+
+    private void configSection(String name, String translation) {
+        add(ModConfigTranslations.key(name), translation);
+        add(ModConfigTranslations.key(name) + ".button", "Edit " + translation + "...");
+    }
+
+    private void configOption(String name, String translation) {
+        add(ModConfigTranslations.key(name), translation);
     }
 
     private void item(String path, String translation) {
