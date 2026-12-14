@@ -32,96 +32,96 @@ import java.util.List;
 
 public class BogMossBlock extends MossBlock {
 
-	public static final MapCodec<MossBlock> CODEC = simpleCodec(BogMossBlock::new);
+    public static final MapCodec<MossBlock> CODEC = simpleCodec(BogMossBlock::new);
 
-	public BogMossBlock(Properties properties) {
-		super(properties);
-	}
+    public BogMossBlock(Properties properties) {
+        super(properties);
+    }
 
-	@Override
-	public MapCodec<MossBlock> codec() {
-		return CODEC;
-	}
+    @Override
+    public MapCodec<MossBlock> codec() {
+        return CODEC;
+    }
 
-	private static boolean isSupportedPlant(BlockState plant) {
-		return plant.is(ModTags.Blocks.PEAT_PLANTS)
-				&& ! plant.is(BlockTags.SAPLINGS)
-				&& ! (plant.getBlock() instanceof SaplingBlock)
-				&& ! (plant.getBlock() instanceof AzaleaBlock);
-	}
+    private static boolean isSupportedPlant(BlockState plant) {
+        return plant.is(ModTags.Blocks.PEAT_PLANTS)
+                && ! plant.is(BlockTags.SAPLINGS)
+                && ! (plant.getBlock() instanceof SaplingBlock)
+                && ! (plant.getBlock() instanceof AzaleaBlock);
+    }
 
-	@Override
-	public TriState canSustainPlant(
-			BlockState state,
-			BlockGetter level,
-			BlockPos soilPosition,
-			Direction facing,
-			BlockState plant
-	) {
-		return facing == Direction.UP && isSupportedPlant(plant)
-				? TriState.TRUE : TriState.FALSE;
-	}
+    @Override
+    public TriState canSustainPlant(
+            BlockState state,
+            BlockGetter level,
+            BlockPos soilPosition,
+            Direction facing,
+            BlockState plant
+    ) {
+        return facing == Direction.UP && isSupportedPlant(plant)
+                ? TriState.TRUE : TriState.FALSE;
+    }
 
-	@Override
-	public void performBonemeal(
-			ServerLevel level,
-			RandomSource random,
-			BlockPos pos,
-			BlockState state
-	) {
-		List<BlockState> plants = BuiltInRegistries.BLOCK
-				.getTag(ModTags.Blocks.PEAT_PLANTS)
-				.map(tag -> tag.stream()
-						.map(Holder::value)
-						.map(block -> block.defaultBlockState())
-						.filter(BogMossBlock::isSupportedPlant)
-						.toList())
-				.orElse(List.of());
+    @Override
+    public void performBonemeal(
+            ServerLevel level,
+            RandomSource random,
+            BlockPos pos,
+            BlockState state
+    ) {
+        List<BlockState> plants = BuiltInRegistries.BLOCK
+                .getTag(ModTags.Blocks.PEAT_PLANTS)
+                .map(tag -> tag.stream()
+                        .map(Holder::value)
+                        .map(block -> block.defaultBlockState())
+                        .filter(BogMossBlock::isSupportedPlant)
+                        .toList())
+                .orElse(List.of());
 
-		ConfiguredFeature<?, ?> vegetation;
+        ConfiguredFeature<?, ?> vegetation;
 
-		if (plants.isEmpty()) {
-			vegetation = new ConfiguredFeature<>(
-					Feature.NO_OP,
-					NoneFeatureConfiguration.INSTANCE
-			);
-		} else {
-			var weights = SimpleWeightedRandomList.<BlockState>builder();
+        if (plants.isEmpty()) {
+            vegetation = new ConfiguredFeature<>(
+                    Feature.NO_OP,
+                    NoneFeatureConfiguration.INSTANCE
+            );
+        } else {
+            var weights = SimpleWeightedRandomList.<BlockState>builder();
 
-			plants.forEach(plant -> weights.add(plant, 1));
+            plants.forEach(plant -> weights.add(plant, 1));
 
-			vegetation = new ConfiguredFeature<>(
-					Feature.SIMPLE_BLOCK,
-					new SimpleBlockConfiguration(
-							new WeightedStateProvider(weights)
-					)
-			);
-		}
+            vegetation = new ConfiguredFeature<>(
+                    Feature.SIMPLE_BLOCK,
+                    new SimpleBlockConfiguration(
+                            new WeightedStateProvider(weights)
+                    )
+            );
+        }
 
-		var vegetationFeature = new PlacedFeature(
-				Holder.direct(vegetation),
-				List.of()
-		);
+        var vegetationFeature = new PlacedFeature(
+                Holder.direct(vegetation),
+                List.of()
+        );
 
-		var configuration = new VegetationPatchConfiguration(
-				BlockTags.MOSS_REPLACEABLE,
-				BlockStateProvider.simple(this),
-				Holder.direct(vegetationFeature),
-				CaveSurface.FLOOR,
-				ConstantInt.of(1),
-				0.0F,
-				5,
-				0.6F,
-				UniformInt.of(1, 2),
-				0.75F
-		);
+        var configuration = new VegetationPatchConfiguration(
+                BlockTags.MOSS_REPLACEABLE,
+                BlockStateProvider.simple(this),
+                Holder.direct(vegetationFeature),
+                CaveSurface.FLOOR,
+                ConstantInt.of(1),
+                0.0F,
+                5,
+                0.6F,
+                UniformInt.of(1, 2),
+                0.75F
+        );
 
-		Feature.VEGETATION_PATCH.place(
-				configuration,
-				level,
-				level.getChunkSource().getGenerator(),
-				random,
-				pos.above()
-		);
-	}
+        Feature.VEGETATION_PATCH.place(
+                configuration,
+                level,
+                level.getChunkSource().getGenerator(),
+                random,
+                pos.above()
+        );
+    }
 }

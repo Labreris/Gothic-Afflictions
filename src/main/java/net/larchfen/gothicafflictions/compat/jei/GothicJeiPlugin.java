@@ -10,24 +10,24 @@ import net.minecraft.resources.ResourceLocation;
 @JeiPlugin
 public final class GothicJeiPlugin implements IModPlugin {
 
-	private static final ResourceLocation UID =
-			ResourceLocation.fromNamespaceAndPath(
-					GothicAfflictions.MOD_ID,
-					"jei_plugin"
-			);
+    private static final ResourceLocation UID =
+            ResourceLocation.fromNamespaceAndPath(
+                    GothicAfflictions.MOD_ID,
+                    "jei_plugin"
+            );
 
-	@Override
-	public ResourceLocation getPluginUid() {
-		return UID;
-	}
+    @Override
+    public ResourceLocation getPluginUid() {
+        return UID;
+    }
 
-	@Override
-	public void registerRecipes(IRecipeRegistration registration) {
-		JeiIngredientInformation.register(registration);
-	}
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        JeiIngredientInformation.register(registration);
+    }
 
-	@Override
-	public void registerIngredientAliases(IIngredientAliasRegistration registration) {
-		JeiIngredientAliases.register(registration);
-	}
+    @Override
+    public void registerIngredientAliases(IIngredientAliasRegistration registration) {
+        JeiIngredientAliases.register(registration);
+    }
 }

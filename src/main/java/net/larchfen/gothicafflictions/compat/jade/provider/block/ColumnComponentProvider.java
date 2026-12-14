@@ -18,81 +18,81 @@ import java.util.Locale;
 
 public enum ColumnComponentProvider implements IBlockComponentProvider {
 
-	INSTANCE;
+    INSTANCE;
 
-	private static final ResourceLocation UID =
-			ResourceLocation.fromNamespaceAndPath(GothicAfflictions.MOD_ID, "column_information");
+    private static final ResourceLocation UID =
+            ResourceLocation.fromNamespaceAndPath(GothicAfflictions.MOD_ID, "column_information");
 
-	private static final String PREFIX =
-			"jade." + GothicAfflictions.MOD_ID + ".";
+    private static final String PREFIX =
+            "jade." + GothicAfflictions.MOD_ID + ".";
 
-	@Override
-	public ResourceLocation getUid() {
-		return UID;
-	}
+    @Override
+    public ResourceLocation getUid() {
+        return UID;
+    }
 
-	@Override
-	public void appendTooltip(
-			ITooltip tooltip,
-			BlockAccessor accessor,
-			IPluginConfig config
-	) {
-		BlockState state = accessor.getBlockState();
+    @Override
+    public void appendTooltip(
+            ITooltip tooltip,
+            BlockAccessor accessor,
+            IPluginConfig config
+    ) {
+        BlockState state = accessor.getBlockState();
 
-		if (!state.is(ModBlocks.HEMATITE_PILLAR.get()) &&
-			!state.is(ModBlocks.ANCIENT_OAK_LOG.get())
-		) {
-			return;
-		}
+        if (!state.is(ModBlocks.HEMATITE_PILLAR.get()) &&
+            !state.is(ModBlocks.ANCIENT_OAK_LOG.get())
+        ) {
+            return;
+        }
 
-		if (!accessor.showDetails()) {
-			return;
-		}
+        if (!accessor.showDetails()) {
+            return;
+        }
 
-		appendSection(tooltip, state);
-		appendAxis(tooltip, state);
-	}
+        appendSection(tooltip, state);
+        appendAxis(tooltip, state);
+    }
 
-	private void appendSection(
-			ITooltip tooltip,
-			BlockState state
-	) {
-		for (Comparable<?> value : state.getValues().values()) {
-			if (value instanceof ColumnType columnType) {
-				tooltip.add(Component.translatable(
-						PREFIX + "column.section",
-						Component.translatable(PREFIX + "column.type." + columnType.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.GOLD)
-				));
+    private void appendSection(
+            ITooltip tooltip,
+            BlockState state
+    ) {
+        for (Comparable<?> value : state.getValues().values()) {
+            if (value instanceof ColumnType columnType) {
+                tooltip.add(Component.translatable(
+                        PREFIX + "column.section",
+                        Component.translatable(PREFIX + "column.type." + columnType.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.GOLD)
+                ));
 
-				return;
-			}
+                return;
+            }
 
-			if (value instanceof LargeDiscType discType) {
-				tooltip.add(Component.translatable(
-						PREFIX + "trunk.section",
-						Component.translatable(PREFIX + "trunk.type." + discType.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.GOLD)
-				));
+            if (value instanceof LargeDiscType discType) {
+                tooltip.add(Component.translatable(
+                        PREFIX + "trunk.section",
+                        Component.translatable(PREFIX + "trunk.type." + discType.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.GOLD)
+                ));
 
-				return;
-			}
-		}
-	}
+                return;
+            }
+        }
+    }
 
-	private void appendAxis(
-			ITooltip tooltip,
-			BlockState state
-	) {
-		if (!state.hasProperty(BlockStateProperties.AXIS)) {
-			return;
-		}
+    private void appendAxis(
+            ITooltip tooltip,
+            BlockState state
+    ) {
+        if (!state.hasProperty(BlockStateProperties.AXIS)) {
+            return;
+        }
 
-		String axis = state
-				.getValue(BlockStateProperties.AXIS)
-				.getSerializedName();
+        String axis = state
+                .getValue(BlockStateProperties.AXIS)
+                .getSerializedName();
 
-		tooltip.add(Component.translatable(
-				PREFIX + "column.axis",
-				Component.literal(axis.toUpperCase(Locale.ROOT)).withStyle(ChatFormatting.AQUA)
-		));
-	}
+        tooltip.add(Component.translatable(
+                PREFIX + "column.axis",
+                Component.literal(axis.toUpperCase(Locale.ROOT)).withStyle(ChatFormatting.AQUA)
+        ));
+    }
 }
