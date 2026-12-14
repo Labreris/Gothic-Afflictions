@@ -1,5 +1,28 @@
 repositories {
+    // Local builds of the Enhanced Mappings generator take precedence over the Maven Central release.
+    mavenLocal {
+        content {
+            includeGroup 'io.github.hi4444'
+        }
+    }
+
     mavenCentral()
+
+    // Enhanced Parchment archive built locally by the Enhanced Mappings tool.
+    if (providers.gradleProperty('minecraft_parameter_mappings').orElse('parchment').get() == 'enhanced') {
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'EnhancedMappings'
+                    url = file(providers.gradleProperty('enhanced_mappings_repository').get()).toURI()
+                }
+            }
+
+            filter {
+                includeGroup 'local.enhancedmappings'
+            }
+        }
+    }
 
     maven {
         name = 'MinecraftForge'

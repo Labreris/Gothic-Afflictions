@@ -63,3 +63,4 @@ replay_pid*.log
 .env.*
 !.env.example
 mapping-overrides.json
+mapping-overrides-neoforge.json
