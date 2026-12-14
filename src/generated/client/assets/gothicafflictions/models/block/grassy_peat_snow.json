@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "gothicafflictions:block/peat_dirt",
+    "side": "gothicafflictions:block/grassy_peat_snow",
+    "top": "gothicafflictions:block/grassy_peat_top"
+  }
+}
