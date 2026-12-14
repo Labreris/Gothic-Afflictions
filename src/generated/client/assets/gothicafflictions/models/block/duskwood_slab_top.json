@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "gothicafflictions:block/duskwood_planks",
-    "side": "gothicafflictions:block/duskwood_planks",
-    "top": "gothicafflictions:block/duskwood_planks"
-  }
-}
