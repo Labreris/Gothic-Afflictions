@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "heartwood",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:heartwood_planks"
+    }
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gothicafflictions:heartwood_pressure_plate"
+  }
+}

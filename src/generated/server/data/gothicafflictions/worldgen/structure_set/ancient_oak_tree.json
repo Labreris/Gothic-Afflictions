@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1554347586,
+    "separation": 10,
+    "spacing": 20
+  },
+  "structures": [
+    {
+      "structure": "gothicafflictions:ancient_oak_tree",
+      "weight": 1
+    }
+  ]
+}

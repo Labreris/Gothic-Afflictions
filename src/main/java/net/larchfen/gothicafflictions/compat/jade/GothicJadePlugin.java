@@ -12,28 +12,28 @@ import snownee.jade.api.WailaPlugin;
 @WailaPlugin
 public final class GothicJadePlugin implements IWailaPlugin {
 
-	@Override
-	public void register(IWailaCommonRegistration registration) {
-	}
+    @Override
+    public void register(IWailaCommonRegistration registration) {
+    }
 
-	@Override
-	public void registerClient(IWailaClientRegistration registration) {
-		registration.registerBlockComponent(
-				ColumnComponentProvider.INSTANCE,
-				Block.class
-		);
+    @Override
+    public void registerClient(IWailaClientRegistration registration) {
+        registration.registerBlockComponent(
+                ColumnComponentProvider.INSTANCE,
+                Block.class
+        );
 
-		registration.registerBlockComponent(
-				GarlicCropComponentProvider.INSTANCE,
-				GarlicCropBlock.class
-		);
+        registration.registerBlockComponent(
+                GarlicCropComponentProvider.INSTANCE,
+                GarlicCropBlock.class
+        );
 
-		registration.markAsClientFeature(
-				ColumnComponentProvider.INSTANCE.getUid()
-		);
+        registration.markAsClientFeature(
+                ColumnComponentProvider.INSTANCE.getUid()
+        );
 
-		registration.markAsClientFeature(
-				GarlicCropComponentProvider.INSTANCE.getUid()
-		);
-	}
+        registration.markAsClientFeature(
+                GarlicCropComponentProvider.INSTANCE.getUid()
+        );
+    }
 }

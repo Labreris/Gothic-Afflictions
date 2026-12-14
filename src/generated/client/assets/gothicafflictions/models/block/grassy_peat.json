@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "bottom": "gothicafflictions:block/peat_dirt",
+    "overlay": "gothicafflictions:block/grassy_peat_side_overlay",
+    "particle": "gothicafflictions:block/peat_dirt",
+    "side": "gothicafflictions:block/grassy_peat_side",
+    "top": "gothicafflictions:block/grassy_peat_top"
+  }
+}

@@ -1,0 +1,157 @@
+import org.gradle.api.artifacts.FileCollectionDependency
+
+def readableSourcesEnabled = providers
+        .gradleProperty('minecraft_readable_ide_sources')
+        .orElse('true')
+        .map { it.toBoolean() }
+
+if (!readableSourcesEnabled.get()) {
+    return
+}
+
+def generatorVersion = providers
+        .gradleProperty('enhanced_mappings_version')
+        .orElse('1.0.0')
+        .get()
+
+configurations {
+    minecraftMappingGenerator {
+        description = 'Enhanced Mappings development tool.'
+
+        canBeResolved = true
+        canBeConsumed = false
+        transitive = true
+    }
+}
+
+dependencies {
+    minecraftMappingGenerator "io.github.hi4444:enhanced-mappings:${generatorVersion}"
+}
+
+def createArtifacts = tasks.named('createMinecraftArtifacts')
+
+def minecraftClasses = createArtifacts.flatMap {
+    it.gameJarArtifact
+}
+
+def minecraftSources = createArtifacts.flatMap {
+    it.gameSourcesArtifact
+}
+
+def minecraftCombined = createArtifacts.flatMap {
+    it.gameJarWithSourcesArtifact
+}
+
+def minecraftResources = createArtifacts.flatMap {
+    it.resourcesArtifact
+}
+
+def minecraftArtifacts = layout.buildDirectory.dir(
+        'moddev/artifacts'
+)
+
+def readableJar = layout.buildDirectory.file(
+        "moddev/readable-sources/neoforge-${neo_version}-readable.jar"
+)
+
+def mappingOverrides = layout.projectDirectory.file('mapping-overrides.json')
+
+def generateReadableSources = tasks.register(
+        'generateReadableMinecraftSources',
+        JavaExec
+) {
+    group = 'mod development'
+    description = 'Generates readable Minecraft sources locally.'
+
+    dependsOn createArtifacts
+
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+
+    classpath = configurations.minecraftMappingGenerator
+
+    mainClass = 'mappings.Main'
+
+    maxHeapSize = '1g'
+
+    inputs.files(
+            minecraftClasses,
+            minecraftSources,
+            minecraftResources
+    ).withPathSensitivity(PathSensitivity.NONE)
+
+    inputs.file(mappingOverrides).withPathSensitivity(PathSensitivity.NONE)
+
+    outputs.file(readableJar)
+
+    args(
+            'readable-sources',
+            minecraftArtifacts.get().asFile.absolutePath,
+            readableJar.get().asFile.absolutePath,
+            '--project-overrides',
+            mappingOverrides.asFile.absolutePath
+    )
+}
+
+// Generate readable sources during IntelliJ synchronization.
+neoForge.ideSyncTask(generateReadableSources)
+
+// Create the replacement dependency outside the configuration callback.
+def readableFiles = files(readableJar)
+        .builtBy(generateReadableSources)
+
+def readableDependency = project.dependencies.create(readableFiles)
+
+configurations.matching {
+    it.name in [
+            'modDevCompileDependencies',
+            'modDevRuntimeDependencies'
+    ]
+}.configureEach { configuration ->
+
+    def configurationName = configuration.name
+
+    configuration.withDependencies { declared ->
+        def compiled = minecraftClasses.get()
+                .asFile.toPath().toAbsolutePath().normalize()
+
+        def combined = minecraftCombined.get()
+                .asFile.toPath().toAbsolutePath().normalize()
+
+        def readable = readableJar.get()
+                .asFile.toPath().toAbsolutePath().normalize()
+
+        def originalDependencies = declared.findAll { dependency ->
+            dependency instanceof FileCollectionDependency &&
+                    dependency.files.files.any { file ->
+                        def path = file.toPath()
+                                .toAbsolutePath()
+                                .normalize()
+
+                        path == compiled || path == combined
+                    }
+        }
+
+        def alreadyInstalled = declared.any { dependency ->
+            dependency instanceof FileCollectionDependency &&
+                    dependency.files.files.any { file ->
+                        file.toPath()
+                                .toAbsolutePath()
+                                .normalize() == readable
+                    }
+        }
+
+        if (originalDependencies.isEmpty() && !alreadyInstalled) {
+            throw new GradleException(
+                    "Could not locate the Minecraft dependency in ${configurationName}"
+            )
+        }
+
+        if (!alreadyInstalled) {
+            declared.add(readableDependency)
+        }
+
+        originalDependencies.each { dependency ->
+            declared.remove(dependency)
+        }
+    }
+}

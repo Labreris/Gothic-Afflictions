@@ -1,32 +1,51 @@
+import org.slf4j.event.Level
+
 def modId = providers.gradleProperty('mod_id').get()
 def neoVersion = providers.gradleProperty('neo_version').get()
 
 def parchmentMinecraftVersion = providers.gradleProperty('parchment_minecraft_version').get()
 def parchmentMappingsVersion = providers.gradleProperty('parchment_mappings_version').get()
 
-def developmentLogLevel = providers.gradleProperty('mod_log_level')
-        .orElse('INFO')
-        .get()
-        .toLowerCase(Locale.ROOT)
+// Console and latest.log level for every run; debug.log always receives DEBUG.
+def developmentLogLevel = Level.valueOf(providers.gradleProperty('mod_log_level').orElse('INFO').get().toUpperCase(Locale.ROOT))
 
-def registryLogging = providers.gradleProperty('mod_registry_logging')
-        .orElse('false')
-        .get()
-        .toBoolean()
+def registryLogging = providers.gradleProperty('mod_registry_logging').orElse('false').get().toBoolean()
+
+def sodiumEnabled = providers.gradleProperty('dev_sodium').orElse('true').get().toBoolean()
 
 def mainSourceSet = sourceSets.getByName('main')
 
 def projectDirectory = layout.projectDirectory
 
-def runDirectory = projectDirectory.dir('run')
-def runModsDirectory = runDirectory.dir('mods')
+// Each physical side gets its own game directory so worlds, configs and mods never mix.
+def clientRunDirectory = projectDirectory.dir('run')
+def serverRunDirectory = projectDirectory.dir('run/server')
+def dataRunDirectory = projectDirectory.dir('run/data')
 
-def sodiumModFile = runModsDirectory.file('gradle-managed-sodium.jar')
+def sodiumModFile = clientRunDirectory.dir('mods').file('gradle-managed-sodium.jar')
 
 def existingResources = projectDirectory.dir('src/main/resources')
 
 def generatedClientResources = projectDirectory.dir('src/generated/client')
 def generatedServerResources = projectDirectory.dir('src/generated/server')
+
+// Sodium is a client-only mod, so it is copied into the client game directory instead of the shared classpath.
+
+def installSodium = tasks.register('installSodium', Copy) {
+    group = 'mod development'
+    description = 'Installs Sodium into the development client.'
+
+    from configurations.named('sodiumRuntime')
+    into sodiumModFile.asFile.parentFile
+    rename { 'gradle-managed-sodium.jar' }
+}
+
+def removeSodium = tasks.register('removeSodium', Delete) {
+    group = 'mod development'
+    description = 'Removes Gradle-managed Sodium from the development client.'
+
+    delete sodiumModFile
+}
 
 neoForge {
     version = neoVersion
@@ -38,76 +57,50 @@ neoForge {
 
     runs {
         configureEach { run ->
-            run.disableIdeRun()
-
-            run.gameDirectory.set(runDirectory)
-
-            run.systemProperty(
-                    'forge.logging.console.level',
-                    developmentLogLevel
-            )
+            run.ideFolderName = 'Gothic Afflictions'
+            run.logLevel = developmentLogLevel
 
             if (registryLogging) {
-                run.systemProperty(
-                        'forge.logging.markers',
-                        'REGISTRIES'
-                )
+                run.systemProperty('forge.logging.markers', 'REGISTRIES')
             }
         }
 
         register('client') { run ->
             run.client()
-
+            run.ideName = 'Client'
+            run.gameDirectory = clientRunDirectory
             run.jvmArgument('--add-modules=jdk.incubator.vector')
-
-            run.systemProperty(
-                    'neoforge.enabledGameTestNamespaces',
-                    modId
-            )
+            run.systemProperty('neoforge.enabledGameTestNamespaces', modId)
+            run.taskBefore(sodiumEnabled ? installSodium : removeSodium)
         }
 
         register('server') { run ->
             run.server()
-
+            run.ideName = 'Server'
+            run.gameDirectory = serverRunDirectory
             run.programArgument('--nogui')
-
-            run.systemProperty(
-                    'neoforge.enabledGameTestNamespaces',
-                    modId
-            )
+            run.systemProperty('neoforge.enabledGameTestNamespaces', modId)
         }
 
         register('gameTestServer') { run ->
-            run.type.set('gameTestServer')
-
-            run.systemProperty(
-                    'neoforge.enabledGameTestNamespaces',
-                    modId
-            )
+            run.type = 'gameTestServer'
+            run.ideName = 'Game Test Server'
+            run.gameDirectory = serverRunDirectory
+            run.systemProperty('neoforge.enabledGameTestNamespaces', modId)
         }
 
         register('dataClient') { run ->
             run.data()
-
-            run.programArguments.addAll(
-                    '--mod', modId,
-                    '--client',
-                    '--flat',
-                    '--output', generatedClientResources.asFile.absolutePath,
-                    '--existing', existingResources.asFile.absolutePath
-            )
+            run.ideName = 'Data (Client)'
+            run.gameDirectory = dataRunDirectory
+            run.programArguments.addAll('--mod', modId, '--client', '--flat', '--output', generatedClientResources.asFile.absolutePath, '--existing', existingResources.asFile.absolutePath)
         }
 
         register('dataServer') { run ->
             run.data()
-
-            run.programArguments.addAll(
-                    '--mod', modId,
-                    '--server',
-                    '--flat',
-                    '--output', generatedServerResources.asFile.absolutePath,
-                    '--existing', existingResources.asFile.absolutePath
-            )
+            run.ideName = 'Data (Server)'
+            run.gameDirectory = dataRunDirectory
+            run.programArguments.addAll('--mod', modId, '--server', '--flat', '--output', generatedServerResources.asFile.absolutePath, '--existing', existingResources.asFile.absolutePath, '--existing', generatedClientResources.asFile.absolutePath)
         }
     }
 
@@ -118,67 +111,21 @@ neoForge {
     }
 }
 
-// Sodium installation
-
-def installSodium = tasks.register('installSodium', Copy) {
-    group = 'mod development'
-    description = 'Installs Sodium into the development client.'
-
-    from {
-        configurations.getByName('sodiumRuntime')
-    }
-
-    into runModsDirectory
-
-    rename {
-        'gradle-managed-sodium.jar'
-    }
-}
-
-def removeSodium = tasks.register('removeSodium', Delete) {
-    group = 'mod development'
-    description = 'Removes Gradle-managed Sodium from the run directory.'
-
-    delete sodiumModFile
-}
-
-// Client
-
-tasks.named('runClient').configure { task ->
-    task.dependsOn(installSodium)
-    task.finalizedBy(removeSodium)
-}
-
-// Server
-
-tasks.named('runServer').configure { task ->
-    task.dependsOn(removeSodium)
-}
-
-tasks.named('runGameTestServer').configure { task ->
-    task.dependsOn(removeSodium)
-}
-
 // Data generation
 
 tasks.named('runDataClient').configure { task ->
     task.group = 'data generation'
-    task.description = 'Generates client-side resources.'
-
-    task.dependsOn(removeSodium)
+    task.description = 'Generates client-side resources (models, blockstates, language, sounds).'
 }
 
 tasks.named('runDataServer').configure { task ->
     task.group = 'data generation'
-    task.description = 'Generates server-side resources.'
-
-    task.dependsOn(removeSodium)
+    task.description = 'Generates server-side resources (recipes, loot, tags, worldgen).'
     task.mustRunAfter('runDataClient')
 }
 
 tasks.register('runData') { task ->
     task.group = 'data generation'
     task.description = 'Generates both client-side and server-side resources.'
-
     task.dependsOn('runDataClient', 'runDataServer')
 }

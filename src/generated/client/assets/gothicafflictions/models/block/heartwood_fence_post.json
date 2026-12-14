@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "gothicafflictions:block/heartwood_planks"
+  }
+}

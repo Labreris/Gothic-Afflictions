@@ -11,18 +11,16 @@ import net.minecraft.world.level.block.Blocks;
 
 import java.util.Map;
 
+/** Prototype scepter; the stance toggle is not yet connected to a per-stack mechanic. */
 public class ScepterItem extends SwordItem {
+    private static final Map<Block, Block> TESTING_MAP = Map.of(Blocks.AIR, Blocks.AIR);
+
+    /** Shared prototype stance for every scepter; move to a data component when the mechanic is built. */
+    private static boolean prototypeStance = false;
+
     public ScepterItem(Tier tier, Properties properties) {
         super(tier, properties);
     }
-
-    private static final Map<Block, Block> TESTING_MAP =
-            Map.of(
-                    Blocks.AIR, Blocks.AIR
-            );
-
-    /** Legacy shared prototype stance; not yet connected to a per-stack mechanic. */
-    public static Boolean Stance = false;
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
@@ -30,11 +28,9 @@ public class ScepterItem extends SwordItem {
         Level level = context.getLevel();
         Block clickedBlock = level.getBlockState(context.getClickedPos()).getBlock();
 
-        if(TESTING_MAP.containsKey(clickedBlock)) {
-            if (!level.isClientSide()) {
-                Stance = !Boolean.TRUE.equals(Stance);
-                ModLogger.ITEM.debug("Prototype scepter stance changed to {}", Stance);
-            }
+        if (TESTING_MAP.containsKey(clickedBlock) && !level.isClientSide()) {
+            prototypeStance = !prototypeStance;
+            ModLogger.ITEM.debug("Prototype scepter stance changed to {}", prototypeStance);
         }
         return InteractionResult.SUCCESS;
     }

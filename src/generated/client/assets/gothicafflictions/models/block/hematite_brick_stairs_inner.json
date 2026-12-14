@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "gothicafflictions:block/hematite_bricks",
+    "side": "gothicafflictions:block/hematite_bricks",
+    "top": "gothicafflictions:block/hematite_bricks"
+  }
+}
