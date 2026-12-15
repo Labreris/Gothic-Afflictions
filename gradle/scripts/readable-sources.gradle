@@ -46,15 +46,28 @@ def minecraftResources = createArtifacts.flatMap {
     it.resourcesArtifact
 }
 
+// The generator reads a whole directory, and moddev/artifacts keeps the jars of every NeoForge version ever built.
+// Copy only the current set, so an old version left behind cannot make the input ambiguous.
 def minecraftArtifacts = layout.buildDirectory.dir(
-        'moddev/artifacts'
+        'moddev/readable-sources/input'
 )
+
+def collectMinecraftArtifacts = tasks.register('collectReadableSourcesInput', Sync) {
+    group = 'mod development'
+    description = 'Collects the current NeoForge artifacts for readable source generation.'
+
+    from(minecraftClasses)
+    from(minecraftSources)
+    from(minecraftResources)
+    into(minecraftArtifacts)
+}
 
 def readableJar = layout.buildDirectory.file(
         "moddev/readable-sources/neoforge-${neo_version}-readable.jar"
 )
 
-def mappingOverrides = layout.projectDirectory.file('mapping-overrides.json')
+// Optional: mapping-overrides.json is not in the repository, so the task runs without it when it is missing.
+def overrideFiles = files('mapping-overrides.json', 'mapping-overrides-neoforge.json').filter { it.exists() }
 
 def generateReadableSources = tasks.register(
         'generateReadableMinecraftSources',
@@ -63,7 +76,7 @@ def generateReadableSources = tasks.register(
     group = 'mod development'
     description = 'Generates readable Minecraft sources locally.'
 
-    dependsOn createArtifacts
+    dependsOn createArtifacts, collectMinecraftArtifacts
 
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
 
@@ -79,17 +92,19 @@ def generateReadableSources = tasks.register(
             minecraftResources
     ).withPathSensitivity(PathSensitivity.NONE)
 
-    inputs.file(mappingOverrides).withPathSensitivity(PathSensitivity.NONE)
+    inputs.files(overrideFiles).withPathSensitivity(PathSensitivity.NONE)
 
     outputs.file(readableJar)
 
     args(
             'readable-sources',
             minecraftArtifacts.get().asFile.absolutePath,
-            readableJar.get().asFile.absolutePath,
-            '--project-overrides',
-            mappingOverrides.asFile.absolutePath
+            readableJar.get().asFile.absolutePath
     )
+
+    argumentProviders.add({
+        overrideFiles.files.collectMany { ['--project-overrides', it.absolutePath] }
+    } as CommandLineArgumentProvider)
 }
 
 // Generate readable sources during IntelliJ synchronization.
