@@ -713,6 +713,11 @@ public class ModRecipeProvider
     }
 
     private void registerCookingRecipes(RecipeOutput output) {
+        List<ItemLike> peatSmeltables = List.of(
+                ModBlocks.GRASSY_PEAT,
+                ModBlocks.PEAT
+        );
+
         List<ItemLike> hematiteSmeltables = List.of(
                 ModBlocks.HEMATITE_ORE,
                 ModBlocks.DEEPSLATE_HEMATITE_ORE
@@ -727,6 +732,26 @@ public class ModRecipeProvider
                 ModBlocks.SILVER_ORE,
                 ModBlocks.DEEPSLATE_SILVER_ORE,
                 ModItems.RAW_SILVER
+        );
+
+        oreSmelting(
+                output,
+                peatSmeltables,
+                RecipeCategory.MISC,
+                ModBlocks.DRIED_PEAT.get(),
+                0.25F,
+                200,
+                "peat"
+        );
+
+        oreSmoking(
+                output,
+                peatSmeltables,
+                RecipeCategory.MISC,
+                ModBlocks.DRIED_PEAT.get(),
+                0.25F,
+                100,
+                "peat"
         );
 
         oreSmelting(
@@ -833,6 +858,29 @@ public class ModRecipeProvider
                 cookingTime,
                 group,
                 "_from_blasting"
+        );
+    }
+
+    protected static void oreSmoking(
+            RecipeOutput output,
+            List<ItemLike> ingredients,
+            RecipeCategory category,
+            ItemLike result,
+            float experience,
+            int cookingTime,
+            String group
+    ) {
+        oreCooking(
+                output,
+                RecipeSerializer.SMOKING_RECIPE,
+                SmokingRecipe::new,
+                ingredients,
+                category,
+                result,
+                experience,
+                cookingTime,
+                group,
+                "_from_smoking"
         );
     }
 

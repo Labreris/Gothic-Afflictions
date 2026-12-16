@@ -203,18 +203,20 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.GRASSY_PEAT.get());
 
         tag(BlockTags.DIRT)
-                .add(ModBlocks.PEAT_DIRT.get());
-
-        tag(BlockTags.DIRT)
-                .add(ModBlocks.GRASSY_PEAT.get());
+                .add(ModBlocks.GRASSY_PEAT.get())
+                .add(ModBlocks.PEAT.get())
+                .add(ModBlocks.DRIED_PEAT.get());
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.BOG_MOSS_BLOCK.get())
                 .add(ModBlocks.GRASSY_PEAT.get())
-                .add(ModBlocks.PEAT_DIRT.get());
+                .add(ModBlocks.PEAT.get())
+                .add(ModBlocks.DRIED_PEAT.get());
 
 
 
         tag(BlockTags.MINEABLE_WITH_HOE)
-                .add(ModBlocks.BOG_MOSS_BLOCK.get());
+                .add(ModBlocks.BOG_MOSS_BLOCK.get())
+                .add(ModBlocks.DRIED_PEAT.get());
     }
 }

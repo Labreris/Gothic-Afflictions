@@ -4,7 +4,6 @@ import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.custom.*;
 import net.larchfen.gothicafflictions.item.ModItems;
 import net.larchfen.gothicafflictions.util.ModLogger;
-import net.larchfen.gothicafflictions.util.ModTags;
 import net.larchfen.gothicafflictions.worldgen.tree.ModTreeGrowers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +33,28 @@ public class ModBlocks {
     // 1. ADD IT HERE 2. ADD TO CREATIVE MENU 3. ADD IT IN CORRECT DATAGEN CLASSES 4. ADD ASSETS 5. ADD TRANSLATION
     // 6. ADD RECIPES AND LOOTTABLE 7. ADD MINEABILITY
 
-    public static final DeferredBlock<Block> PEAT_DIRT = registerBlock("peat_dirt",
+    public static final DeferredBlock<HayBlock> DRIED_PEAT = registerBlock("dried_peat",
+            () -> new HayBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK)
+                            .sound(SoundType.MOSS)) {
+                @Override
+                public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    return true;
+                }
+
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    return 60;
+                }
+
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    return 30;
+                }
+            }
+    );
+
+    public static final DeferredBlock<SnowyDirtBlock> PEAT = registerBlock("peat",
             () -> new SnowyDirtBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT)
             ));
@@ -42,7 +62,7 @@ public class ModBlocks {
     public static final DeferredBlock<GrassLikeBlock> GRASSY_PEAT = registerBlock("grassy_peat",
             () -> new GrassLikeBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK),
-                    ModBlocks.PEAT_DIRT.get()
+                    ModBlocks.PEAT.get()
             ));
 
     public static final DeferredBlock<BogMossBlock> BOG_MOSS_BLOCK = registerBlock("bog_moss_block",

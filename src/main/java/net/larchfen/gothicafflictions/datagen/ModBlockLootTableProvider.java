@@ -55,7 +55,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     private void registerNaturalBlocks() {
         dropSelf(ModBlocks.GRASSY_PEAT.get());
-        dropSelf(ModBlocks.PEAT_DIRT.get());
+        dropSelf(ModBlocks.PEAT.get());
+        dropSelf(ModBlocks.DRIED_PEAT.get());
         dropSelf(ModBlocks.BOG_MOSS_BLOCK.get());
     }
 

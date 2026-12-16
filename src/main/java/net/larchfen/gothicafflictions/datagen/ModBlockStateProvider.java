@@ -8,13 +8,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.models.blockstates.Variant;
 import net.minecraft.data.models.blockstates.VariantProperties;
-import net.minecraft.data.models.model.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -33,7 +31,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         ModLogger.DATAGEN.debug("Generating blockstates and block models");
         // FOR BLOCKS THAT ARE SIMPLE CUBES
-        blockWithItem(ModBlocks.PEAT_DIRT);
+        blockWithItem(ModBlocks.DRIED_PEAT);
+        blockWithItem(ModBlocks.PEAT);
         blockWithItem(ModBlocks.BOG_MOSS_BLOCK);
         blockWithItem(ModBlocks.CHISELED_POLISHED_HEMATITE);
         blockWithItem(ModBlocks.HEMATITE_ORE);
@@ -131,7 +130,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 ModBlocks.GRASSY_PEAT,
                 modLoc("block/grassy_peat_top"),
                 modLoc("block/grassy_peat_side"),
-                modLoc("block/peat_dirt"),
+                modLoc("block/peat"),
                 modLoc("block/grassy_peat_side_overlay"),
                 modLoc("block/grassy_peat_snow")
         );

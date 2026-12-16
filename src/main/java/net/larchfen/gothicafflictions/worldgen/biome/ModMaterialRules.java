@@ -11,7 +11,7 @@ public class ModMaterialRules {
 
     private static final SurfaceRules.RuleSource GRASS = makeStateRule(Blocks.GRASS_BLOCK);
     private static final SurfaceRules.RuleSource DIRT = makeStateRule(Blocks.DIRT);
-    private static final SurfaceRules.RuleSource PEAT_DIRT = makeStateRule(ModBlocks.PEAT_DIRT.get());
+    private static final SurfaceRules.RuleSource PEAT_DIRT = makeStateRule(ModBlocks.PEAT.get());
     private static final SurfaceRules.RuleSource GRASSY_PEAT = makeStateRule(ModBlocks.GRASSY_PEAT.get());
     private static final SurfaceRules.RuleSource MUD = makeStateRule(Blocks.MUD);
     private static final SurfaceRules.RuleSource MOSS = makeStateRule(Blocks.MOSS_BLOCK);

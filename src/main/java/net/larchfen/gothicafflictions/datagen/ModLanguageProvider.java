@@ -93,7 +93,8 @@ public final class ModLanguageProvider extends LanguageProvider {
 
     private void registerNaturalBlocks() {
         block("grassy_peat", "Grassy Peat");
-        block("peat_dirt", "Peat Dirt");
+        block("peat", "Peat");
+        block("dried_peat", "Dried Peat");
         block("bog_moss_block", "Bog Moss Block");
 
         block("garlic_crop", "Garlic Crop");
