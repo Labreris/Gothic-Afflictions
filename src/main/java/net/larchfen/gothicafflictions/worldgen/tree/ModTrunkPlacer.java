@@ -31,81 +31,39 @@ public class ModTrunkPlacer extends TrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader level,
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(
+            LevelSimulatedReader level,
             BiConsumer<BlockPos, BlockState> blockSetter,
-            RandomSource random, int freeTreeHeight, BlockPos pos, TreeConfiguration config) {
-        /*
-         * Dirt underneath the 3x3 trunk.
-         */
+            RandomSource random,
+            int freeTreeHeight,
+            BlockPos pos,
+            TreeConfiguration config
+    ) {
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
-
-                setDirtAt(
-                        level,
-                        blockSetter,
-                        random,
-                        pos.offset(x, -1, z),
-                        config
-                );
+                setDirtAt(level, blockSetter, random, pos.offset(x, -1, z), config);
             }
         }
 
-        /*
-         * The actual 3x3 trunk.
-         */
-        BlockPos.MutableBlockPos mutablePos =
-                new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
 
         for (int y = 0; y < freeTreeHeight; y++) {
-
             for (int x = -1; x <= 1; x++) {
                 for (int z = -1; z <= 1; z++) {
 
-                    mutablePos.setWithOffset(
-                            pos,
-                            x,
-                            y,
-                            z
-                    );
+                    mutablePos.setWithOffset(pos, x, y, z);
 
-                    /*
-                     * Center block.
-                     */
                     if (x == 0 && z == 0) {
-
-                        if (level.isStateAtPosition(
-                                mutablePos,
-                                BlockBehaviour.BlockStateBase::canBeReplaced
-                        )) {
-                            blockSetter.accept(
-                                    mutablePos,
-                                    ModBlocks.HEARTWOOD_LOG
-                                            .get()
-                                            .defaultBlockState()
-                            );
+                        if (level.isStateAtPosition(mutablePos, BlockBehaviour.BlockStateBase::canBeReplaced)) {
+                            blockSetter.accept(mutablePos, ModBlocks.HEARTWOOD_LOG.get().defaultBlockState());
                         }
-
-                        /*
-                         * Outer 8 blocks.
-                         */
                     } else {
-
-                        this.placeLogIfFree(
-                                level,
-                                blockSetter,
-                                random,
-                                mutablePos,
-                                config
-                        );
+                        this.placeLogIfFree(level, blockSetter, random, mutablePos, config);
                     }
                 }
             }
         }
 
-        /*
-         * Foliage attaches to the top center
-         * of the trunk.
-         */
         return ImmutableList.of(
                 new FoliagePlacer.FoliageAttachment(
                         pos.above(freeTreeHeight),

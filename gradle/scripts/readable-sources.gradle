@@ -1,3 +1,4 @@
+import org.gradle.api.artifacts.ExternalModuleDependency
 import org.gradle.api.artifacts.FileCollectionDependency
 
 def readableSourcesEnabled = providers
@@ -46,15 +47,36 @@ def minecraftResources = createArtifacts.flatMap {
     it.resourcesArtifact
 }
 
+// The generator reads a whole directory, and moddev/artifacts keeps the jars of every NeoForge version ever built.
+// Copy only the current set, so an old version left behind cannot make the input ambiguous.
 def minecraftArtifacts = layout.buildDirectory.dir(
-        'moddev/artifacts'
+        'moddev/readable-sources/input'
 )
+
+def collectMinecraftArtifacts = tasks.register('collectReadableSourcesInput', Sync) {
+    group = 'mod development'
+    description = 'Collects the current NeoForge artifacts for readable source generation.'
+
+    from(minecraftClasses)
+    from(minecraftSources)
+    from(minecraftResources)
+    into(minecraftArtifacts)
+}
 
 def readableJar = layout.buildDirectory.file(
         "moddev/readable-sources/neoforge-${neo_version}-readable.jar"
 )
 
+// Names for vanilla Minecraft, also baked into the enhanced Parchment archive.
 def mappingOverrides = layout.projectDirectory.file('mapping-overrides.json')
+
+// Names for methods NeoForge adds or changes; they only exist after patching, so only the source view can apply them.
+def neoForgeMappingOverrides = layout.projectDirectory.file('mapping-overrides-neoforge.json')
+
+// Resolve library types without including the generated Minecraft JAR on its own task's inputs.
+def importClasspath = configurations.compileClasspath.copyRecursive {
+    it instanceof ExternalModuleDependency
+}
 
 def generateReadableSources = tasks.register(
         'generateReadableMinecraftSources',
@@ -63,7 +85,7 @@ def generateReadableSources = tasks.register(
     group = 'mod development'
     description = 'Generates readable Minecraft sources locally.'
 
-    dependsOn createArtifacts
+    dependsOn createArtifacts, collectMinecraftArtifacts
 
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
 
@@ -79,7 +101,8 @@ def generateReadableSources = tasks.register(
             minecraftResources
     ).withPathSensitivity(PathSensitivity.NONE)
 
-    inputs.file(mappingOverrides).withPathSensitivity(PathSensitivity.NONE)
+    inputs.files(mappingOverrides, neoForgeMappingOverrides).withPathSensitivity(PathSensitivity.NONE)
+    inputs.files(importClasspath).withNormalizer(ClasspathNormalizer)
 
     outputs.file(readableJar)
 
@@ -88,8 +111,11 @@ def generateReadableSources = tasks.register(
             minecraftArtifacts.get().asFile.absolutePath,
             readableJar.get().asFile.absolutePath,
             '--project-overrides',
-            mappingOverrides.asFile.absolutePath
+            mappingOverrides.asFile.absolutePath,
+            '--project-overrides',
+            neoForgeMappingOverrides.asFile.absolutePath
     )
+    argumentProviders.add({ ['--import-classpath', importClasspath.asPath] } as CommandLineArgumentProvider)
 }
 
 // Generate readable sources during IntelliJ synchronization.

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "hematite_bricks",
+  "key": {
+    "#": {
+      "item": "gothicafflictions:hematite_bricks"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "gothicafflictions:hematite_brick_stairs"
+  }
+}

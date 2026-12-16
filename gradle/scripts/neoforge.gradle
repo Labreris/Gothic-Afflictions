@@ -5,6 +5,7 @@ def neoVersion = providers.gradleProperty('neo_version').get()
 
 def parchmentMinecraftVersion = providers.gradleProperty('parchment_minecraft_version').get()
 def parchmentMappingsVersion = providers.gradleProperty('parchment_mappings_version').get()
+def parameterMappings = providers.gradleProperty('minecraft_parameter_mappings').orElse('parchment').get()
 
 // Console and latest.log level for every run; debug.log always receives DEBUG.
 def developmentLogLevel = Level.valueOf(providers.gradleProperty('mod_log_level').orElse('INFO').get().toUpperCase(Locale.ROOT))
@@ -51,8 +52,13 @@ neoForge {
     version = neoVersion
 
     parchment {
-        minecraftVersion = parchmentMinecraftVersion
-        mappingsVersion = parchmentMappingsVersion
+        if (parameterMappings == 'enhanced') {
+            // Stock Parchment plus verified names, including this project's mapping-overrides.json.
+            parchmentArtifact = "local.enhancedmappings:parchment-${parchmentMinecraftVersion}:1@zip"
+        } else {
+            minecraftVersion = parchmentMinecraftVersion
+            mappingsVersion = parchmentMappingsVersion
+        }
     }
 
     runs {
