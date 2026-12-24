@@ -35,7 +35,7 @@ public class OverworldRegion extends Region
                 .temperature(Temperature.ICY)
                 .humidity(Humidity.span(Humidity.NEUTRAL, Humidity.WET))
                 .continentalness(Continentalness.span(Continentalness.MID_INLAND, Continentalness.FAR_INLAND))
-                .erosion(Erosion.EROSION_6)
+                .erosion(Climate.Parameter.span(0.8f, 1.0f))
                 .depth(Depth.SURFACE)
                 .weirdness(Weirdness.VALLEY)
                 .offset(0f)

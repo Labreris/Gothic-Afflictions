@@ -8,10 +8,14 @@ import net.larchfen.gothicafflictions.worldgen.tree.ModTreeGrowers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -21,6 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -74,6 +79,19 @@ public class ModBlocks {
                 protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
                     return Blocks.MUD.defaultBlockState().getCollisionShape(level, pos, context);
                 }
+
+                /*
+                @Override
+                public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
+                    super.playerDestroy(level, player, pos, state, blockEntity, tool);
+
+                    BlockPos below = pos.below();
+
+                    if (!level.getBlockState(below).isAir() && !level.isClientSide) {
+                        level.setBlock(pos, Blocks.WATER.defaultBlockState(), 3);
+                    }
+                }
+                 */
             }
 
             );

@@ -2,6 +2,7 @@ package net.larchfen.gothicafflictions.worldgen;
 
 import net.larchfen.gothicafflictions.GothicAfflictions;
 import net.larchfen.gothicafflictions.block.ModBlocks;
+import net.larchfen.gothicafflictions.block.custom.BogMossBlock;
 import net.larchfen.gothicafflictions.util.ModLogger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -10,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -134,7 +136,7 @@ public class ModConfiguredFeatures {
                 RuleBasedBlockStateProvider.simple(Blocks.MOSS_BLOCK), BlockPredicate.matchesBlocks(ModBlocks.BOG_MOSS_BLOCK.get()), UniformInt.of(3,5),4
         ));
         register(context, DUSKLANDS_MOSS_IN_WATER_KEY, Feature.DISK, new DiskConfiguration(
-                RuleBasedBlockStateProvider.simple(Blocks.MOSS_BLOCK), BlockPredicate.matchesFluids(Fluids.WATER), UniformInt.of(6,6),4
+                RuleBasedBlockStateProvider.simple(ModBlocks.BOG_MOSS_BLOCK.get()), BlockPredicate.matchesBlocks(Blocks.SEAGRASS), UniformInt.of(2,4),1
         ));
 
 

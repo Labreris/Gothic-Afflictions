@@ -29,26 +29,28 @@ public class ModMaterialRules {
         SurfaceRules.ConditionSource isAtWaterLevel = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(62), 0);
         SurfaceRules.ConditionSource isSlightlyAboveWaterLevel = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(63), 0);
         SurfaceRules.ConditionSource isFarAboveWaterLevel = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(64), 0);
-        SurfaceRules.ConditionSource isSuperFarAboveWaterLevel = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(72), 0);
+        SurfaceRules.ConditionSource isSuperFarAboveWaterLevel = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(68), 0);
 
-        SurfaceRules.RuleSource grassSurface = SurfaceRules.sequence(SurfaceRules.ifTrue(isAtWaterLevel, SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, GRASSY_PEAT), SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, PEAT_DIRT))), SurfaceRules.ifTrue(SurfaceRules.not(isAtWaterLevel), STONE), PEAT_DIRT);
+        SurfaceRules.RuleSource grassSurface = SurfaceRules.sequence(SurfaceRules.ifTrue(isAtWaterLevel, SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, GRASS), SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, DIRT))), SurfaceRules.ifTrue(SurfaceRules.not(isAtWaterLevel), STONE), STONE);
+        SurfaceRules.RuleSource grassyPeatSurface = SurfaceRules.sequence(SurfaceRules.ifTrue(isAtWaterLevel, SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, GRASSY_PEAT), SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, PEAT_DIRT))), SurfaceRules.ifTrue(SurfaceRules.not(isAtWaterLevel), STONE), STONE);
 
-        SurfaceRules.RuleSource drySurface = SurfaceRules.sequence(SurfaceRules.ifTrue(isBelowWaterLevel, SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, DIRT)),
-                SurfaceRules.ifTrue(isSuperFarAboveWaterLevel, SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, GRASS)), SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, DIRT));
+        SurfaceRules.RuleSource drySurface = SurfaceRules.sequence(SurfaceRules.ifTrue(isBelowWaterLevel, SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, STONE)),
+                SurfaceRules.ifTrue(isSuperFarAboveWaterLevel, SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, MOSS)), STONE);
 
         SurfaceRules.RuleSource mudLayer = SurfaceRules.sequence(SurfaceRules.ifTrue(isFarBelowWaterLevel, SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, MUD)),
-                SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, MUD));
+                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, MUD));
 
         SurfaceRules.RuleSource peatLayer = SurfaceRules.sequence(SurfaceRules.ifTrue(isBelowWaterLevel, SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, PEAT_DIRT)),
-                SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, PEAT_DIRT));
+                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, PEAT_DIRT));
 
         SurfaceRules.RuleSource mossyStoneSurface = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, MOSS), STONE);
 
-        SurfaceRules.RuleSource peatSurface = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, BOG_MOSS), PEAT_DIRT);
+        SurfaceRules.RuleSource bogMossSurface = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, BOG_MOSS), SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, PEAT_DIRT));
 
         // The actual worldgen sequence of rules
         return SurfaceRules.sequence(
 
+                // ADDS WATER NOISE TO THE WATER LEVEL LAYER OF BOG MOSS
                 SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(
                                 VerticalAnchor.absolute(62),
                                 0),
@@ -73,10 +75,10 @@ public class ModMaterialRules {
                         )
                 ),
 
+                // ADDS BOG MOSS NOISE TO THE TWO TRANSITIONING LAYERS BETWEEN BOG MOSS AND GRASSY PEAT (1/2)
                 SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(
                                 VerticalAnchor.absolute(64),
                                 0),
-
                         SurfaceRules.ifTrue(
                                 SurfaceRules.not(
                                         SurfaceRules.yBlockCheck(
@@ -97,14 +99,41 @@ public class ModMaterialRules {
                         )
                 ),
 
+                // ADDS BOG MOSS NOISE TO THE TWO TRANSITIONING LAYERS BETWEEN BOG MOSS AND GRASSY PEAT (2/2)
+                SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(
+                                VerticalAnchor.absolute(65),
+                                0),
 
-                SurfaceRules.ifTrue(isFarAboveWaterLevel, grassSurface),
-                //SurfaceRules.ifTrue(isSlightlyAboveWaterLevel, mossyStoneSurface),
-                SurfaceRules.ifTrue(isAtWaterLevel, peatSurface),
+                        SurfaceRules.ifTrue(
+                                SurfaceRules.not(
+                                        SurfaceRules.yBlockCheck(
+                                                VerticalAnchor.absolute(66),
+                                                0)),
+
+                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.ifTrue(
+                                        SurfaceRules.noiseCondition(
+                                                Noises.SWAMP,
+                                                0.0D,
+                                                Double.MAX_VALUE
+                                        ),
+
+                                        SurfaceRules.state(
+                                                ModBlocks.BOG_MOSS_BLOCK.get().defaultBlockState()
+                                        ))
+                                )
+                        )
+                ),
+
+                //Generates grassy peat with peat under on parts that are far over water level.
+                SurfaceRules.ifTrue(isFarAboveWaterLevel, grassyPeatSurface),
+                //Generates a bog moss layer at water level on the surface
+                SurfaceRules.ifTrue(isAtWaterLevel, bogMossSurface),
+                    //Adds peat to the parts under water Y level
                     SurfaceRules.ifTrue(isBelowWaterLevel, peatLayer),
+                        //Adds a layer of mud to parts that are far below water Y level and are also on the surface
                         SurfaceRules.ifTrue(isFarBelowWaterLevel, mudLayer),
-                            SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.DUSKLANDS),
-                                    SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, drySurface)), drySurface
+                            //Defaults to grassy peat with peat dirt under
+                            SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.DUSKLANDS), grassyPeatSurface)
 
 
         );
