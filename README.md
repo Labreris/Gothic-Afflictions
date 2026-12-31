@@ -1,6 +1,6 @@
 # Gothic Afflictions
 
-A NeoForge 1.21.1 mod adding gothic architecture, supernatural creatures, mystical equipment, ancient forests and atmospheric world generation. Requires [TerraBlender](https://modrinth.com/mod/terrablender).
+A NeoForge 1.21.1 mod adding gothic and occult themed items, decor and worldgen. Planning to add werewolves and vampirism in the future. Requires [TerraBlender](https://modrinth.com/mod/terrablender).
 
 ## Development
 
