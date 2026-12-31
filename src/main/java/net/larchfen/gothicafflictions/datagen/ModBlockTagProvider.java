@@ -184,13 +184,14 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.SILVER_BLOCK.get())
                 .add(ModBlocks.SILVER_BRICKS.get());
 
-        tag(ModTags.Blocks.PEAT_PLANTS)
+        tag(ModTags.Blocks.NEEDS_FLOOR_SUPPORT)
                 .add(
                         Blocks.SHORT_GRASS,
                         Blocks.TALL_GRASS,
                         Blocks.FERN,
                         Blocks.BLUE_ORCHID,
-                        Blocks.CORNFLOWER
+                        Blocks.DARK_OAK_DOOR,
+                        Blocks.OAK_BUTTON
                 );
 
         tag(BlockTags.ANIMALS_SPAWNABLE_ON)

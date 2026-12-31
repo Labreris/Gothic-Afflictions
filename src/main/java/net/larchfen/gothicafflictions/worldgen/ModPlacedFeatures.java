@@ -91,7 +91,7 @@ public class ModPlacedFeatures {
         register(context, DUSKLANDS_MOSS_PATCH_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKLANDS_MOSS_PATCH_KEY),
                 VegetationPlacements.worldSurfaceSquaredWithCount(1));
         register(context, DUSKLANDS_MOSS_IN_WATER_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.DUSKLANDS_MOSS_IN_WATER_KEY),
-                VegetationPlacements.worldSurfaceSquaredWithCount(5));
+                VegetationPlacements.worldSurfaceSquaredWithCount(10));
     }
 
     private static ResourceKey<PlacedFeature> registerKey(String name) {
